@@ -31,7 +31,7 @@
   .sample a{color:var(--sky)}
 
   /* ---------- masthead ---------- */
-  .mast{text-align:center;padding:18px 0 10px;border-bottom:var(--rule)}
+  .mast{text-align:center;padding-top:18px;padding-bottom:10px;border-bottom:var(--rule)}
   .mast .ears{display:flex;justify-content:space-between;gap:8px;font-family:var(--type);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft)}
   .mast h1{font-family:var(--display);font-weight:400;font-size:clamp(38px,10.5vw,112px);line-height:.95;margin:10px 0 6px;letter-spacing:.01em}
   .mast h1 span{display:block;font-family:var(--fell);font-style:italic;font-size:.28em;letter-spacing:.08em;color:var(--terra-dark)}
@@ -42,7 +42,7 @@
   nav.sections a:hover{border-bottom-color:var(--terra)}
 
   /* ---------- lead story ---------- */
-  .lead{display:grid;gap:22px;padding:20px 0 26px;border-bottom:var(--rule)}
+  .lead{display:grid;gap:22px;padding-top:20px;padding-bottom:26px;border-bottom:var(--rule)}
   .kicker{font-family:var(--type);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--turq)}
   .lead h2{font-family:var(--display);font-weight:400;font-size:clamp(30px,7.4vw,64px);line-height:1.02;margin:6px 0 10px}
   .deck{font-family:var(--fell);font-style:italic;font-size:clamp(19px,4.6vw,26px);line-height:1.3;margin:0 0 16px;color:var(--ink-soft)}
@@ -59,7 +59,7 @@
   /* ---------- mesa parallax ---------- */
   .mesa{position:relative;height:clamp(260px,62vw,560px);overflow:hidden;border-bottom:var(--rule);
     background:linear-gradient(#f6dcae 0%,var(--sky) 45%,var(--dusk) 100%)}
-  .mesa svg{position:absolute;left:0;bottom:0;width:100%;height:auto;will-change:transform}
+  .mesa svg{position:absolute;left:0;bottom:0;width:100%;height:auto;will-change:transform;overflow:visible}
   .mesa .sun{position:absolute;left:62%;top:18%;width:clamp(70px,14vw,150px);aspect-ratio:1;border-radius:50%;background:#fbe7b5;opacity:.9}
   .mesa .caption{position:absolute;left:0;right:0;top:9%;text-align:center;font-family:var(--display);font-size:clamp(22px,5vw,46px);color:var(--ink);padding:0 16px}
   .mesa .caption small{display:block;font-family:var(--fell);font-style:italic;font-size:.45em;margin-top:4px}
@@ -164,10 +164,10 @@
 <div class="mesa" aria-hidden="true">
   <div class="sun"></div>
   <div class="caption">Westward, one product at a time<small>Copenhagen to Provo, 2015 to now</small></div>
-  <svg data-speed="0.08" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice"><path fill="#d9a06b" d="M0 300 L120 300 L150 250 L330 250 L360 300 L560 300 L600 210 L840 210 L880 300 L1100 300 L1130 240 L1290 240 L1320 300 L1440 300 V400 H0Z"/></svg>
-  <svg data-speed="0.18" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice"><path fill="#c06a3f" d="M0 330 L60 330 L90 270 L260 270 L290 330 L700 330 L730 285 L800 285 L830 330 L1000 330 L1040 260 L1240 260 L1270 330 L1440 330 V400 H0Z"/></svg>
+  <svg data-speed="0.08" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice"><path fill="#d9a06b" d="M0 300 L120 300 L150 250 L330 250 L360 300 L560 300 L600 210 L840 210 L880 300 L1100 300 L1130 240 L1290 240 L1320 300 L1440 300 V1200 H0Z"/></svg>
+  <svg data-speed="0.18" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice"><path fill="#c06a3f" d="M0 330 L60 330 L90 270 L260 270 L290 330 L700 330 L730 285 L800 285 L830 330 L1000 330 L1040 260 L1240 260 L1270 330 L1440 330 V1200 H0Z"/></svg>
   <svg data-speed="0.32" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice">
-    <path fill="#8f3d20" d="M0 360 Q360 340 720 362 T1440 352 V400 H0Z"/>
+    <path fill="#8f3d20" d="M0 360 Q360 340 720 362 T1440 352 V1200 H0Z"/>
     <g fill="#3b4a2e">
       <path d="M210 362 V300 a9 9 0 0 1 18 0 V362Z M210 330 h-16 v-20 a6 6 0 0 1 12 0 v8 h4Z M228 322 h14 v-22 a6 6 0 0 1 12 0 v32 h-26Z"/>
       <path d="M1180 360 V280 a11 11 0 0 1 22 0 V360Z M1180 318 h-18 v-26 a7 7 0 0 1 14 0 v12 h4Z M1202 306 h16 v-28 a7 7 0 0 1 14 0 v40 h-30Z"/>
