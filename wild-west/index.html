@@ -58,8 +58,8 @@
 
   /* ---------- mesa parallax ---------- */
   .mesa{position:relative;height:clamp(260px,62vw,560px);overflow:hidden;border-bottom:var(--rule);
-    background:var(--ink)}
-  .mesa .mesa-art{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover;object-position:center 60%;filter:sepia(.25) saturate(.9);will-change:transform}
+    background:linear-gradient(#f3d9a8 0%,#e8b07a 55%,#c9693f 100%)}
+  .mesa .mesa-art{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover;object-position:center 45%;mix-blend-mode:multiply;opacity:.92;will-change:transform}
   .mesa::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(241,228,198,.85) 0%,rgba(241,228,198,.35) 30%,rgba(241,228,198,0) 55%);pointer-events:none}
   .mesa .caption{position:absolute;z-index:1;left:0;right:0;top:9%;text-align:center;font-family:var(--display);font-size:clamp(22px,5vw,46px);color:var(--ink);padding:0 16px}
   .mesa .mesa-credit{position:absolute;right:10px;bottom:6px;margin:0;z-index:1;font-family:var(--type);font-size:11px;color:var(--paper);background:rgba(42,30,22,.65);padding:3px 8px;max-width:calc(100% - 20px)}
@@ -170,9 +170,9 @@
 </section>
 
 <div class="mesa" aria-hidden="true">
-  <img class="mesa-art" data-speed="0.12" src="img/castle-geyser-1883.jpg" alt="" loading="lazy">
+  <img class="mesa-art" data-speed="0.12" src="img/point-sublime-holmes-1882.jpg" alt="" loading="lazy">
   <div class="caption">Westward, one product at a time<small>Copenhagen to Provo, 2015 to now</small></div>
-  <p class="mesa-credit">Castle Geyser and Beautiful Spring, Upper Geyser Basin. Lithograph by Thomas Sinclair &amp; Son, Hayden Survey report, 1883.</p>
+  <p class="mesa-credit">Panorama from Point Sublime, Grand Ca&#xf1;on. Drawing by William Henry Holmes, U.S. Geological Survey, 1882.</p>
 </div>
 
 <section id="trail" class="wrap" aria-labelledby="trail-h">
@@ -275,7 +275,7 @@
   </div>
 </section>
 
-<footer class="wrap">&#xa9; 2026 Brandon Jeppson &#xb7; Provo, Utah &#xb7; Sample design. Art: &#x201c;Castle Geyser and Beautiful Spring&#x201d; by Thomas Sinclair &amp; Son, Twelfth Annual Report of the U.S. Geological and Geographical Survey of the Territories (1883); cactus plates from Charles Lemaire, Iconographie descriptive des cact&#xe9;es (1841). Public domain, via The Public Domain Review (<a href="https://publicdomainreview.org/collection/yellowstone-thermal-springs/">survey lithographs</a>, <a href="https://publicdomainreview.org/collection/illustrations-from-a-descriptive-iconography-of-cacti-1841/">cactus plates</a>).</footer>
+<footer class="wrap">&#xa9; 2026 Brandon Jeppson &#xb7; Provo, Utah &#xb7; Sample design. Art: &#x201c;Panorama from Point Sublime&#x201d; by William Henry Holmes, from Clarence Dutton&#x2019;s Tertiary History of the Grand Ca&#xf1;on District atlas, U.S. Geological Survey (1882), via <a href="https://www.sciencebase.gov/catalog/item/51dd88e7e4b0f72b4471c132">USGS</a>; cactus plates from Charles Lemaire, Iconographie descriptive des cact&#xe9;es (1841). Public domain; cactus plates via <a href="https://publicdomainreview.org/collection/illustrations-from-a-descriptive-iconography-of-cacti-1841/">The Public Domain Review</a>.</footer>
 
 <script>
   document.documentElement.classList.add('js');
