@@ -58,10 +58,11 @@
 
   /* ---------- mesa parallax ---------- */
   .mesa{position:relative;height:clamp(260px,62vw,560px);overflow:hidden;border-bottom:var(--rule);
-    background:linear-gradient(#f6dcae 0%,var(--sky) 45%,var(--dusk) 100%)}
-  .mesa svg{position:absolute;left:0;bottom:0;width:100%;height:auto;will-change:transform;overflow:visible}
-  .mesa .sun{position:absolute;left:62%;top:18%;width:clamp(70px,14vw,150px);aspect-ratio:1;border-radius:50%;background:#fbe7b5;opacity:.9}
-  .mesa .caption{position:absolute;left:0;right:0;top:9%;text-align:center;font-family:var(--display);font-size:clamp(22px,5vw,46px);color:var(--ink);padding:0 16px}
+    background:var(--ink)}
+  .mesa .mesa-art{position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover;object-position:center 60%;filter:sepia(.25) saturate(.9);will-change:transform}
+  .mesa::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(241,228,198,.85) 0%,rgba(241,228,198,.35) 30%,rgba(241,228,198,0) 55%);pointer-events:none}
+  .mesa .caption{position:absolute;z-index:1;left:0;right:0;top:9%;text-align:center;font-family:var(--display);font-size:clamp(22px,5vw,46px);color:var(--ink);padding:0 16px}
+  .mesa .mesa-credit{position:absolute;right:10px;bottom:6px;margin:0;z-index:1;font-family:var(--type);font-size:11px;color:var(--paper);background:rgba(42,30,22,.65);padding:3px 8px;max-width:calc(100% - 20px)}
   .mesa .caption small{display:block;font-family:var(--fell);font-style:italic;font-size:.45em;margin-top:4px}
 
   /* ---------- section heads ---------- */
@@ -107,6 +108,11 @@
   .editorial blockquote{margin:0;font-family:var(--fell);font-size:clamp(22px,4.6vw,32px);line-height:1.3}
   .editorial cite{display:block;margin-top:10px;font-family:var(--type);font-style:normal;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
 
+  .plate{margin:0 auto 16px;max-width:200px;border:1px solid var(--ink);padding:6px;background:var(--paper)}
+  .plate img{display:block;width:100%;height:auto}
+  .plate figcaption{font-family:var(--type);font-size:10px;line-height:1.3;padding-top:4px;color:var(--ink-soft)}
+  @media (min-width:760px){.editorial{display:grid;grid-template-columns:200px 1fr;gap:26px;align-items:center;text-align:left}.editorial .plate{margin:0}.editorial cite{text-align:left}}
+
   /* ---------- claim ---------- */
   .claim{position:relative;background:var(--ink);color:var(--paper);padding:40px 0 30px;margin-top:30px;overflow:hidden}
   .claim h2{font-family:var(--display);font-weight:400;font-size:clamp(34px,8vw,72px);margin:0 0 6px;color:var(--sky)}
@@ -114,7 +120,9 @@
   .claim .cta{background:var(--terra);border-color:var(--paper);box-shadow:4px 4px 0 var(--sky)}
   .claim ul{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:10px 22px;font-family:var(--type);font-size:14px}
   .claim a{color:var(--sky)}
-  .claim .cacti{position:absolute;right:-10px;bottom:0;width:min(46vw,380px);opacity:.22;pointer-events:none}
+  .claim .wrap{position:relative}
+  .claim .claim-plate{margin:24px 0 0;max-width:150px;transform:rotate(-2deg)}
+  @media (min-width:900px){.claim .claim-plate{position:absolute;right:18px;top:0;margin:0;max-width:200px}}
   footer{font-family:var(--type);font-size:12px;color:var(--ink-soft);padding:18px 0 28px;text-align:center}
 
   @media (min-width:900px){
@@ -162,18 +170,9 @@
 </section>
 
 <div class="mesa" aria-hidden="true">
-  <div class="sun"></div>
+  <img class="mesa-art" data-speed="0.12" src="img/castle-geyser-1883.jpg" alt="" loading="lazy">
   <div class="caption">Westward, one product at a time<small>Copenhagen to Provo, 2015 to now</small></div>
-  <svg data-speed="0.08" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice"><path fill="#d9a06b" d="M0 300 L120 300 L150 250 L330 250 L360 300 L560 300 L600 210 L840 210 L880 300 L1100 300 L1130 240 L1290 240 L1320 300 L1440 300 V1200 H0Z"/></svg>
-  <svg data-speed="0.18" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice"><path fill="#c06a3f" d="M0 330 L60 330 L90 270 L260 270 L290 330 L700 330 L730 285 L800 285 L830 330 L1000 330 L1040 260 L1240 260 L1270 330 L1440 330 V1200 H0Z"/></svg>
-  <svg data-speed="0.32" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice">
-    <path fill="#8f3d20" d="M0 360 Q360 340 720 362 T1440 352 V1200 H0Z"/>
-    <g fill="#3b4a2e">
-      <path d="M210 362 V300 a9 9 0 0 1 18 0 V362Z M210 330 h-16 v-20 a6 6 0 0 1 12 0 v8 h4Z M228 322 h14 v-22 a6 6 0 0 1 12 0 v32 h-26Z"/>
-      <path d="M1180 360 V280 a11 11 0 0 1 22 0 V360Z M1180 318 h-18 v-26 a7 7 0 0 1 14 0 v12 h4Z M1202 306 h16 v-28 a7 7 0 0 1 14 0 v40 h-30Z"/>
-      <path d="M1290 362 V330 a6 6 0 0 1 12 0 V362Z"/>
-    </g>
-  </svg>
+  <p class="mesa-credit">Castle Geyser and Beautiful Spring, Upper Geyser Basin. Lithograph by Thomas Sinclair &amp; Son, Hayden Survey report, 1883.</p>
 </div>
 
 <section id="trail" class="wrap" aria-labelledby="trail-h">
@@ -240,6 +239,7 @@
 </section>
 
 <section class="wrap editorial reveal" aria-label="From the editor">
+  <figure class="plate"><img src="img/cereus-lemaire-1841.jpg" alt="Hand-coloured botanical plate of a flowering Cereus cactus" loading="lazy"><figcaption>Cereus, from Lemaire, Iconographie descriptive des cact&#xe9;es, 1841</figcaption></figure>
   <blockquote>&#x201c;Start with the customer. Check the data. Earn the conviction. Then build something people can actually use.&#x201d;</blockquote>
   <cite>From the editor's desk</cite>
 </section>
@@ -260,7 +260,6 @@
 </main>
 
 <section id="claim" class="claim" aria-labelledby="claim-h">
-  <svg class="cacti" viewBox="0 0 200 160" aria-hidden="true"><g fill="#f3c98b"><path d="M60 160 V50 a14 14 0 0 1 28 0 V160Z M60 104 h-24 v-34 a9 9 0 0 1 18 0 v16 h6Z M88 92 h20 v-40 a9 9 0 0 1 18 0 v56 h-38Z"/><path d="M150 160 V100 a9 9 0 0 1 18 0 V160Z"/></g></svg>
   <div class="wrap">
     <h2 id="claim-h">Stake your claim</h2>
     <p>Building something that needs product judgment, AI that works, or a go-to-market plan? Pick a time and he will meet you there.</p>
@@ -272,10 +271,11 @@
       <li><a href="/resume.pdf">Resume (PDF)</a></li>
       <li><a href="/ask">Ask Jep.AI</a></li>
     </ul>
+    <figure class="plate claim-plate"><img src="img/mammillaria-lemaire-1841.jpg" alt="Hand-coloured botanical plate of a flowering Mammillaria cactus" loading="lazy"><figcaption>Mammillaria, from Lemaire, Iconographie descriptive des cact&#xe9;es, 1841</figcaption></figure>
   </div>
 </section>
 
-<footer class="wrap">&#xa9; 2026 Brandon Jeppson &#xb7; Provo, Utah &#xb7; Sample design. Mesa and cactus drawings made for this page; no outside artwork used.</footer>
+<footer class="wrap">&#xa9; 2026 Brandon Jeppson &#xb7; Provo, Utah &#xb7; Sample design. Art: &#x201c;Castle Geyser and Beautiful Spring&#x201d; by Thomas Sinclair &amp; Son, Twelfth Annual Report of the U.S. Geological and Geographical Survey of the Territories (1883); cactus plates from Charles Lemaire, Iconographie descriptive des cact&#xe9;es (1841). Public domain, via The Public Domain Review (<a href="https://publicdomainreview.org/collection/yellowstone-thermal-springs/">survey lithographs</a>, <a href="https://publicdomainreview.org/collection/illustrations-from-a-descriptive-iconography-of-cacti-1841/">cactus plates</a>).</footer>
 
 <script>
   document.documentElement.classList.add('js');
@@ -286,7 +286,7 @@
     document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
   } else { document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');}); }
   if(!reduce){
-    var mesa=document.querySelector('.mesa'),layers=mesa.querySelectorAll('svg'),ticking=false;
+    var mesa=document.querySelector('.mesa'),layers=mesa.querySelectorAll('[data-speed]'),ticking=false;
     function move(){var r=mesa.getBoundingClientRect(),off=r.top-window.innerHeight/2;
       layers.forEach(function(l){l.style.transform='translateY('+(off*parseFloat(l.dataset.speed)).toFixed(1)+'px)';});ticking=false;}
     window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(move);}},{passive:true});move();
