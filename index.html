@@ -38,33 +38,26 @@ img{max-width:100%;display:block}
 .mast nav{display:flex;gap:22px;justify-content:end}
 .mast nav a{text-decoration:none;font-size:15px;white-space:nowrap}
 .mast nav a:hover{text-decoration:underline;text-underline-offset:5px}
-/* hero */
-.hero{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding:56px var(--gut) 48px;position:relative;border-bottom:2px solid var(--ink)}
-.hero .kick{grid-column:1/8;grid-row:1;margin:0 0 28px;color:var(--mute)}
-.hero h1{grid-column:1/13;grid-row:2;margin:0;font:400 clamp(52px,7.8vw,118px)/.92 Fraunces,serif;font-variation-settings:"opsz" 144,"SOFT" 40;letter-spacing:-.035em;text-wrap:balance;max-width:12.5ch}
-.hero h1 em{display:inline-block;font-style:italic;font-weight:600;background:var(--hi);padding:.02em .12em 0;margin:.14em 0 0 clamp(0px,10vw,170px);box-decoration-break:clone;-webkit-box-decoration-break:clone;color:var(--hi-fg)}
-.hero .head{grid-column:10/13;grid-row:2/4;justify-self:end;align-self:start;width:clamp(150px,19vw,280px);margin-top:12px;transform:rotate(2.5deg)}
-.hero .head img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:2px solid var(--ink);filter:grayscale(1) contrast(1.05)}
-.hero .head figcaption{margin-top:10px;color:var(--mute)}
-.hero .lede{grid-column:1/6;grid-row:3;margin:48px 0 0;font-size:clamp(18px,1.5vw,22px);line-height:1.45;color:var(--mute);text-wrap:pretty}
-.hero .links{grid-column:1/6;grid-row:4;display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;align-self:start}
-.pill{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border:2px solid var(--ink);text-decoration:none;font-weight:500;font-size:15px;border-radius:0}
+/* hero: name, face, eight things */
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px clamp(32px,6vw,120px);align-items:center;min-height:calc(100svh - 64px);padding:56px var(--gut);border-bottom:2px solid var(--ink)}
+.hero .name{position:relative}
+.hero .kick{margin:0 0 22px;color:var(--mute)}
+.hero h1{margin:0;font:900 clamp(64px,10vw,180px)/.84 Fraunces,serif;font-variation-settings:"opsz" 144,"SOFT" 0;letter-spacing:-.045em;text-transform:uppercase}
+.hero h1 span{display:block}
+.hero .l2{display:flex;align-items:flex-end;gap:.14em}
+.hero .head{flex:none;width:.78em;height:auto;aspect-ratio:1;margin-bottom:.02em;object-fit:cover;border:2px solid var(--ink);filter:grayscale(1) contrast(1.05);transform:rotate(3deg)}
+.hero .links{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:44px}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 24px;border:2px solid var(--ink);text-decoration:none;font-weight:500;font-size:16px;border-radius:0}
 .pill.solid{background:var(--ink);color:var(--bone)}
 .pill:hover{background:var(--hi);border-color:var(--ink);color:var(--hi-fg)}
-.toc{grid-column:7/13;grid-row:3/5;margin-top:48px;align-self:end}
-.toc .th{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px 20px;margin-bottom:14px}
-.toc h2{margin:0;font:400 clamp(26px,2.4vw,34px)/1.1 Fraunces,serif;font-variation-settings:"opsz" 144;letter-spacing:-.02em}
-.toc ol{list-style:none;margin:0;padding:0}
-.toc li[hidden]{display:none}
-.toc a{display:flex;align-items:baseline;gap:10px;text-decoration:none;padding:9px 0;border-top:1px solid var(--rule);font-size:clamp(16px,1.2vw,19px)}
-.toc a:hover .t,.toc a:focus-visible .t{text-decoration:underline;text-underline-offset:5px}
-.toc .t{flex:none}
-.toc .lead{flex:1;border-bottom:2px dotted var(--ink);transform:translateY(-.35em);min-width:24px}
-.toc .n{flex:none;font:500 13px/1 "IBM Plex Mono",monospace;letter-spacing:.08em}
-.filters{display:flex;flex-wrap:wrap;gap:8px}
-.filters button{font:500 12px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:0 14px;min-height:36px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;border-radius:0}
-.filters button[aria-pressed=true]{background:var(--ink);color:var(--bone)}
-.filters button:not([aria-pressed=true]):hover{background:var(--hi);color:var(--hi-fg)}
+.plain{text-underline-offset:5px}
+.toc ol{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--rule)}
+.toc a{display:flex;align-items:baseline;gap:22px;text-decoration:none;padding:15px 0;border-top:1px solid var(--rule);font-size:clamp(17px,1.35vw,21px)}
+.toc .n{flex:none;font:500 13px/1 "IBM Plex Mono",monospace;color:var(--mute);padding:4px 6px}
+.toc .t{flex:1}
+.toc .go{opacity:0;transition:opacity .2s}
+.toc a:hover .n,.toc a:focus-visible .n{background:var(--hi);color:var(--hi-fg)}
+.toc a:hover .go,.toc a:focus-visible .go{opacity:1}
 /* spreads */
 .spread{position:relative;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;row-gap:24px;padding:72px var(--gut) 88px;border-bottom:2px solid var(--ink);overflow:hidden}
 .spread[hidden]{display:none}
@@ -136,13 +129,9 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;p
   .mast{grid-template-columns:1fr auto;gap:12px}
   .mast .vol{display:none}
   .mast nav{gap:14px}.mast nav a:not(.keep){display:none}
-  .hero{padding:36px var(--gut) 40px;row-gap:0}
-  .hero .kick,.hero h1,.hero .lede,.hero .links,.toc{grid-column:1/13;grid-row:auto}
-  .hero .head{grid-column:1/13;grid-row:auto;justify-self:start;width:132px;margin:28px 0 0;transform:none}
-  .hero h1{font-size:clamp(46px,13.5vw,76px);max-width:none}
-  .hero h1 em{margin-left:0}
-  .hero .lede{margin-top:26px}
-  .toc{margin-top:40px}
+  .hero{grid-template-columns:1fr;min-height:0;padding:36px var(--gut) 40px;gap:40px}
+  .hero h1{font-size:clamp(52px,17vw,96px)}
+  .hero .links{margin-top:28px}
   .spread{padding:48px var(--gut) 56px;row-gap:18px}
   .spread>*{grid-column:1/13 !important;grid-row:auto !important}
   .num,.b .num,.c .num,.d .num{font-size:clamp(96px,30vw,150px);text-align:left;justify-self:start;margin:0}
@@ -166,38 +155,25 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;p
 </header>
 
 <section class="hero">
-  <p class="kick mono">Product · AI · GTM · Provo, Utah</p>
-  <h1>I turn customer signal into product decisions. <em>Then I build the thing.</em></h1>
-  <figure class="head">
-    <img src="brandon.jpg" alt="Brandon Jeppson" width="480" height="480">
-    <figcaption class="mono">Brandon Jeppson, Provo</figcaption>
-  </figure>
-  <p class="lede">This page is the receipt. Everything below is something I shipped, newest first, with a link to the live product or the source.</p>
-  <div class="links">
-    <a class="pill solid" href="#work">See the ledger</a>
-    <a class="pill" href="resume.pdf">Resume</a>
-    <a class="pill" href="https://github.com/Bjepp77">GitHub</a>
-    <a class="pill" href="https://www.linkedin.com/in/bjepp">LinkedIn</a>
-  </div>
-  <nav class="toc" aria-label="Contents">
-    <div class="th">
-      <h2>Shipped, newest first</h2>
-      <div class="filters" role="group" aria-label="Filter entries">
-        <button type="button" aria-pressed="true" data-f="all">All</button>
-        <button type="button" aria-pressed="false" data-f="live">Live</button>
-        <button type="button" aria-pressed="false" data-f="ai">AI</button>
-        <button type="button" aria-pressed="false" data-f="source">Source only</button>
-      </div>
+  <div class="name">
+    <p class="kick mono">Product · AI · GTM · Provo, Utah</p>
+    <h1><span>Brandon</span> <span class="l2">Jeppson <img class="head" src="brandon.jpg" alt="" width="480" height="480"></span></h1>
+    <div class="links">
+      <a class="pill solid" href="#work">See all 8 <span aria-hidden="true">↓</span></a>
+      <a class="plain mono" href="resume.pdf">Resume</a>
+      <a class="plain mono" href="https://www.linkedin.com/in/bjepp">LinkedIn</a>
     </div>
+  </div>
+  <nav class="toc" aria-label="Shipped, newest first">
     <ol>
-      <li data-tags="ai source"><a href="#p1"><span class="t">agent-jepp-toolkit</span><span class="lead"></span><span class="n">I</span></a></li>
-      <li data-tags="live source"><a href="#p2"><span class="t">Ends of the Earth</span><span class="lead"></span><span class="n">II</span></a></li>
-      <li data-tags="live"><a href="#p3"><span class="t">SwoleQuest</span><span class="lead"></span><span class="n">III</span></a></li>
-      <li data-tags="live source"><a href="#p4"><span class="t">/book scheduler</span><span class="lead"></span><span class="n">IV</span></a></li>
-      <li data-tags="source"><a href="#p5"><span class="t">Trade Scout</span><span class="lead"></span><span class="n">V</span></a></li>
-      <li data-tags="ai"><a href="#p6"><span class="t">Thrift Scout</span><span class="lead"></span><span class="n">VI</span></a></li>
-      <li data-tags="ai source"><a href="#p7"><span class="t">Walnut</span><span class="lead"></span><span class="n">VII</span></a></li>
-      <li data-tags="live ai"><a href="#p8"><span class="t">aifoundry.byu.edu</span><span class="lead"></span><span class="n">VIII</span></a></li>
+      <li><a href="#p1"><span class="n">01</span><span class="t">agent-jepp-toolkit</span><span class="go" aria-hidden="true">→</span></a></li>
+      <li><a href="#p2"><span class="n">02</span><span class="t">Ends of the Earth</span><span class="go" aria-hidden="true">→</span></a></li>
+      <li><a href="#p3"><span class="n">03</span><span class="t">SwoleQuest</span><span class="go" aria-hidden="true">→</span></a></li>
+      <li><a href="#p4"><span class="n">04</span><span class="t">/book scheduler</span><span class="go" aria-hidden="true">→</span></a></li>
+      <li><a href="#p5"><span class="n">05</span><span class="t">Trade Scout</span><span class="go" aria-hidden="true">→</span></a></li>
+      <li><a href="#p6"><span class="n">06</span><span class="t">Thrift Scout</span><span class="go" aria-hidden="true">→</span></a></li>
+      <li><a href="#p7"><span class="n">07</span><span class="t">Walnut</span><span class="go" aria-hidden="true">→</span></a></li>
+      <li><a href="#p8"><span class="n">08</span><span class="t">aifoundry.byu.edu</span><span class="go" aria-hidden="true">→</span></a></li>
     </ol>
   </nav>
 </section>
@@ -358,13 +334,7 @@ document.querySelectorAll('.spread').forEach(s=>fo.observe(s));
 const eo=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)folio.classList.remove('on')}),{threshold:.2});
 document.querySelectorAll('.hero,.colo,footer').forEach(s=>eo.observe(s));
 
-/* filters: hide spreads and contents lines that do not match */
-document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
-  const f=b.dataset.f;
-  document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  document.querySelectorAll('[data-tags]').forEach(e=>{e.hidden=f!=='all'&&!e.dataset.tags.split(' ').includes(f)});
-  q();
-}));
+
 
 </script>
 </body>
