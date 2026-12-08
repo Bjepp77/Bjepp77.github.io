@@ -45,7 +45,7 @@ const PEAKS = [
   {slug: 'nebo', label: 'Mount Nebo · 11,933 ft · North Peak trail'},
   {slug: 'pfeifferhorn', label: 'Pfeifferhorn · 11,326 ft · Red Pine'},
 ];
-const SIZE = 1700, DRAW = 6000, TURN = 90000;
+const SIZE = 1700, DRAW = 6000, TURN = 90000, EX = 1.6; // EX: vertical exaggeration
 
 const canvas = document.getElementById('c');
 const renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true});
@@ -61,7 +61,7 @@ const frag = `uniform float step; uniform float top; varying float vh; varying v
     return e<.33 ? mix(a,b,e/.33) : e<.66 ? mix(b,c,(e-.33)/.33) : mix(c,d,(e-.66)/.34); }
   void main(){ float t = vh/step; float d = abs(fract(t-.5)-.5)/max(fwidth(t),.002);
     float line = 1. - smoothstep(.6, 1.6, d);
-    float shade = .75 + .25*clamp(dot(normalize(vn), normalize(vec3(-.4,1.,.3))),0.,1.);
+    float shade = .5 + .55*clamp(dot(normalize(vn), normalize(vec3(-.6,.8,.4))),0.,1.);
     vec3 col = ramp(clamp(vh/top,0.,1.))*shade; float lum = dot(col, vec3(.3,.59,.11));
     vec3 lc = lum < .35 ? mix(col, vec3(1.), .4) : col*.7;
     gl_FragColor = vec4(mix(col, lc, line*.8), 1.); }`;
@@ -72,13 +72,13 @@ async function build(cfg) {
   meta.peak = {...cfg.peak, ...meta.peak}; meta.routeName ??= cfg.routeName;
   const raw = new Uint16Array(await fetch(cfg.slug + '.bin').then(r => r.arrayBuffer()));
   const {w, h, mpp, scale} = meta;
-  const E = (x, y) => raw[Math.min(h-1,Math.max(0,y)) * w + Math.min(w-1,Math.max(0,x))] * scale; // metres above base
+  const E = (x, y) => raw[Math.min(h-1,Math.max(0,y)) * w + Math.min(w-1,Math.max(0,x))] * scale * EX; // exaggerated metres above base
   const Eb = (x, y) => { const x0 = Math.floor(x), y0 = Math.floor(y), fx = x - x0, fy = y - y0;
     return E(x0,y0)*(1-fx)*(1-fy) + E(x0+1,y0)*fx*(1-fy) + E(x0,y0+1)*(1-fx)*fy + E(x0+1,y0+1)*fx*fy; };
   let relief = 0; for (let i = 0; i < raw.length; i++) relief = Math.max(relief, raw[i]); relief *= scale;
-  const W = (w-1) * mpp, D = (h-1) * mpp, floor = -Math.max(80, relief * .15);
+  const W = (w-1) * mpp, D = (h-1) * mpp, floor = -Math.max(80, relief * .15) * EX;
   const toX = gx => gx * mpp - W/2, toZ = gy => gy * mpp - D/2;
-  const mat = new THREE.ShaderMaterial({uniforms: {step: {value: niceStep(relief)}, top: {value: relief}}, vertexShader: vert, fragmentShader: frag, side: THREE.DoubleSide});
+  const mat = new THREE.ShaderMaterial({uniforms: {step: {value: niceStep(relief) * EX}, top: {value: relief * EX}}, vertexShader: vert, fragmentShader: frag, side: THREE.DoubleSide});
   const world = new THREE.Group();
 
   const g = new THREE.PlaneGeometry(W, D, w-1, h-1); g.rotateX(-Math.PI/2);
@@ -111,7 +111,7 @@ async function build(cfg) {
   world.scale.setScalar(f);
   // frame: fit the block's bounding sphere, so any shape stays in view while it turns
   const sph = new THREE.Box3().setFromObject(world).getBoundingSphere(new THREE.Sphere());
-  return {world, meta, tube, segs, perSeg: tube.index.count / segs, elevAt: pts.map(v => v.y - lift + meta.base), target: sph.center, dist: sph.radius / Math.sin(THREE.MathUtils.degToRad(15)) * .92};
+  return {world, meta, tube, segs, perSeg: tube.index.count / segs, elevAt: pts.map(v => (v.y - lift) / EX + meta.base), target: sph.center, dist: sph.radius / Math.sin(THREE.MathUtils.degToRad(15)) * .92};
 }
 
 const cache = new Map(), load = i => { if (!cache.has(i)) cache.set(i, build(PEAKS[i])); return cache.get(i); };
