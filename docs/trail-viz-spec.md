@@ -71,3 +71,9 @@ Every number on screen traces to a named public source, and the attribution is v
 - Summit within 10 m of OSM (DEM 4,308 m vs OSM 4,315 m: pass). Route end within 15 m of the peak node (3.9 m: pass).
 - Under 1 MB added. Attribution visible. Reduced motion honoured.
 - 60 fps on a 2020 MacBook Air, and works in iPhone Safari. Both are unverified until tested on the real devices.
+
+## Gallery (owner, 2026-12-07)
+The single block became a slideshow of 6 climbs in `trail/index.html`: Sneffels (South Slopes), Shasta (Hotlum-Bolam), Timpanogos (Timpooneke), Maroon Bells (Maroon Lake to Crater Lake), Nebo (North Peak trail), Pfeifferhorn (Red Pine). Buttons, dots and arrow keys switch peaks; each peak is scaled and framed to fit; contour spacing adapts to relief.
+- Data per peak: `trail/<slug>.bin` + `<slug>.json`, built offline from OSM and AWS Terrain Tiles (scripts in the session scratchpad, not in the repo).
+- Shasta's upper 4 km is approximate: a ridge-favouring least-cost path on the DEM, flagged on the page, because OSM only has a hand-drawn line above treeline.
+- Peak heights from Wikipedia except Sneffels (14ers.com). Pfeifferhorn's route was assumed (standard Red Pine route).
