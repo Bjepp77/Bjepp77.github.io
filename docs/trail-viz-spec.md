@@ -79,7 +79,7 @@ The single block became a slideshow of 6 climbs in `trail/index.html`: Sneffels 
 - Peak heights from Wikipedia except Sneffels (14ers.com). Pfeifferhorn's route was assumed (standard Red Pine route).
 
 ## Satellite look (owner, 2026-12-08)
-A second look drapes real imagery over the same terrain. Toggle "Satellite / Map" on `trail/index.html`, or `?look=sat`, or `data-look="sat"` on `.peaks`. The homepage opens on the satellite look (owner, 2026-12-08); its button switches to the map.
+A second look drapes real imagery over the same terrain. Toggle "Satellite / Map" on `trail/index.html`, or `?look=sat`, or `data-look="sat"` on `.peaks`. The homepage shows only the satellite look, with no toggle (owner, 2026-12-08).
 - Imagery per peak, `trail/<slug>.sat.jpg`, 1024 px on the long side, cropped to the exact Web Mercator bounds of that peak's terrain grid.
 - Sneffels, Shasta, Imogene: USDA NAIP via the USGS National Map ImageServer (public domain, summer, sharp).
 - Timpanogos, Nebo, Pfeifferhorn: Sentinel-2 cloudless 2016 by EOX (CC BY 4.0), 10 m. The NAIP Utah capture in the USGS service is snow-covered, so it was rejected. EOX 2018 and later years look better but are CC BY-NC-SA 4.0.
