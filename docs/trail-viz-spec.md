@@ -77,3 +77,11 @@ The single block became a slideshow of 6 climbs in `trail/index.html`: Sneffels 
 - Data per peak: `trail/<slug>.bin` + `<slug>.json`, built offline from OSM and AWS Terrain Tiles (scripts in the session scratchpad, not in the repo).
 - Shasta's upper 4 km is approximate: a ridge-favouring least-cost path on the DEM, flagged on the page, because OSM only has a hand-drawn line above treeline.
 - Peak heights from Wikipedia except Sneffels (14ers.com). Pfeifferhorn's route was assumed (standard Red Pine route).
+
+## Satellite look (owner, 2026-12-08)
+A second look drapes real imagery over the same terrain. Toggle "Satellite / Map" on `trail/index.html`, or `?look=sat`, or `data-look="sat"` on `.peaks`. The homepage still shows the map look with no toggle.
+- Imagery per peak, `trail/<slug>.sat.jpg`, 1024 px on the long side, cropped to the exact Web Mercator bounds of that peak's terrain grid.
+- Sneffels, Shasta, Imogene: USDA NAIP via the USGS National Map ImageServer (public domain, summer, sharp).
+- Timpanogos, Nebo, Pfeifferhorn: Sentinel-2 cloudless 2016 by EOX (CC BY 4.0), 10 m. The NAIP Utah capture in the USGS service is snow-covered, so it was rejected. EOX 2018 and later years look better but are CC BY-NC-SA 4.0.
+- Imagery is loaded only when the satellite look is on. Walls are a flat earth tone; contour lines are off.
+- Fetch scripts (`naip.py`, `s2.py`, bounds capture `sat.py`) are in the session scratchpad, not the repo.

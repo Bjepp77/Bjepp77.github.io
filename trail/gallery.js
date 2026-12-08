@@ -21,9 +21,11 @@ const camera = new THREE.PerspectiveCamera(30, 4/3, 10, 20000);
 let tilt = .42; // camera elevation angle, radians; vertical drag changes it
 const view = () => new THREE.Vector3(Math.cos(.6) * Math.cos(tilt), Math.sin(tilt), Math.sin(.6) * Math.cos(tilt));
 
-const vert = `varying float vh; varying vec3 vn;
-  void main(){ vh = position.y; vn = normal; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`;
-const frag = `uniform float step; uniform float top; varying float vh; varying vec3 vn;
+// look: 'map' (navy elevation ramp) or 'sat' (aerial imagery). Set by data-look on .peaks, or ?look=sat.
+let look = new URLSearchParams(location.search).get('look') || root.dataset.look || 'map';
+const vert = `uniform vec2 dim; varying float vh; varying vec3 vn; varying vec2 vuv;
+  void main(){ vh = position.y; vn = normal; vuv = vec2(position.x/dim.x+.5, .5-position.z/dim.y); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`;
+const frag = `uniform float step; uniform float top; uniform float sat; uniform float wall; uniform sampler2D tex; varying float vh; varying vec3 vn; varying vec2 vuv;
   vec3 ramp(float e){ vec3 a=vec3(.933,.949,.965), b=vec3(.725,.800,.878), c=vec3(.369,.522,.682), d=vec3(0.,.180,.365);
     return e<.33 ? mix(a,b,e/.33) : e<.66 ? mix(b,c,(e-.33)/.33) : mix(c,d,(e-.66)/.34); }
   void main(){ float t = vh/step; float d = abs(fract(t-.5)-.5)/max(fwidth(t),.002);
@@ -31,6 +33,9 @@ const frag = `uniform float step; uniform float top; varying float vh; varying v
     float shade = .5 + .55*clamp(dot(normalize(vn), normalize(vec3(-.6,.8,.4))),0.,1.);
     vec3 col = ramp(clamp(vh/top,0.,1.))*shade; float lum = dot(col, vec3(.3,.59,.11));
     vec3 lc = lum < .35 ? mix(col, vec3(1.), .4) : col*.7;
+    if (sat > .5) { float l = clamp(dot(normalize(vn), normalize(vec3(-.6,.8,.4))),0.,1.);
+      vec3 im = texture2D(tex, clamp(vuv,0.,1.)).rgb * (.8 + .35*l);
+      gl_FragColor = vec4(wall > .5 ? vec3(.36,.33,.29)*(.7+.4*l) : im, 1.); return; } // walls: flat earth tone
     gl_FragColor = vec4(mix(col, lc, line*.8), 1.); }`;
 const niceStep = r => [20, 40, 50, 100, 200].find(s => r / s <= 22) || 250;
 
@@ -45,7 +50,9 @@ async function build(cfg) {
   let relief = 0; for (let i = 0; i < raw.length; i++) relief = Math.max(relief, raw[i]); relief *= scale;
   const W = (w-1) * mpp, D = (h-1) * mpp, floor = -Math.max(80, relief * .15) * EX;
   const toX = gx => gx * mpp - W/2, toZ = gy => gy * mpp - D/2;
-  const mat = new THREE.ShaderMaterial({uniforms: {step: {value: niceStep(relief) * EX}, top: {value: relief * EX}}, vertexShader: vert, fragmentShader: frag, side: THREE.DoubleSide});
+  const uni = {step: {value: niceStep(relief) * EX}, top: {value: relief * EX}, dim: {value: new THREE.Vector2(W, D)}, sat: {value: 0}, wall: {value: 0}, tex: {value: null}};
+  const mat = new THREE.ShaderMaterial({uniforms: uni, vertexShader: vert, fragmentShader: frag, side: THREE.DoubleSide});
+  const wallMat = new THREE.ShaderMaterial({uniforms: {...uni, wall: {value: 1}}, vertexShader: vert, fragmentShader: frag, side: THREE.DoubleSide});
   const world = new THREE.Group();
 
   const g = new THREE.PlaneGeometry(W, D, w-1, h-1); g.rotateX(-Math.PI/2);
@@ -57,7 +64,7 @@ async function build(cfg) {
   const wall = pts => { const pos = [], idx = [];
     pts.forEach(([x, z, y], i) => { pos.push(x, floor, z, x, y, z); if (i) { const a = (i-1)*2; idx.push(a, a+1, a+2, a+1, a+3, a+2); } });
     const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); wg.setIndex(idx); wg.computeVertexNormals();
-    world.add(new THREE.Mesh(wg, mat)); };
+    world.add(new THREE.Mesh(wg, wallMat)); };
   const edge = (n, f) => Array.from({length: n}, (_, i) => f(i));
   wall(edge(w, i => [toX(i), toZ(0), E(i,0)])); wall(edge(w, i => [toX(i), toZ(h-1), E(i,h-1)]));
   wall(edge(h, i => [toX(0), toZ(i), E(0,i)])); wall(edge(h, i => [toX(w-1), toZ(i), E(w-1,i)]));
@@ -78,10 +85,20 @@ async function build(cfg) {
   world.scale.setScalar(f);
   // frame: fit the block's bounding sphere, so any shape stays in view while it turns
   const sph = new THREE.Box3().setFromObject(world).getBoundingSphere(new THREE.Sphere());
-  return {world, meta, tube, segs, perSeg: tube.index.count / segs, elevAt: pts.map(v => (v.y - lift) / EX + meta.base), target: sph.center, dist: sph.radius / Math.sin(THREE.MathUtils.degToRad(15)) * .92};
+  const s = {uni, slug: cfg.slug};
+  return Object.assign(s, {world, meta, tube, segs, perSeg: tube.index.count / segs, elevAt: pts.map(v => (v.y - lift) / EX + meta.base), target: sph.center, dist: sph.radius / Math.sin(THREE.MathUtils.degToRad(15)) * .92});
 }
 
-const cache = new Map(), load = i => { if (!cache.has(i)) cache.set(i, build(PEAKS[i])); return cache.get(i); };
+// imagery loads only when the satellite look is on; one shared uniform object per peak feeds top and walls
+const texLoader = new THREE.TextureLoader();
+const applyLook = s => { s.uni.sat.value = look === 'sat' ? 1 : 0;
+  if (look === 'sat' && !s.uni.tex.value) { const t = texLoader.load(BASE + s.slug + '.sat.jpg'); t.anisotropy = renderer.capabilities.getMaxAnisotropy(); s.uni.tex.value = t; } };
+const cache = new Map(), load = i => { if (!cache.has(i)) cache.set(i, build(PEAKS[i]).then(s => (applyLook(s), s))); return cache.get(i); };
+const lookBtn = $('.look');
+const setLook = v => { look = v; root.dataset.look = v; if (lookBtn) lookBtn.textContent = v === 'sat' ? 'Map' : 'Satellite';
+  for (const p of cache.values()) p.then(applyLook).catch(() => {}); };
+if (lookBtn) lookBtn.onclick = () => setLook(look === 'sat' ? 'map' : 'sat');
+setLook(look);
 const nameEl = $('#name'), ftEl = $('#ft'), noteEl = $('#note'), dotsEl = $('#dots');
 const dots = PEAKS.map((c, i) => { const b = document.createElement('button'); b.setAttribute('aria-label', 'Mountain ' + (i+1)); b.onclick = () => show(i); dotsEl.append(b); return b; });
 let cur = null, idx = 0, t0 = null, visible = false, token = 0;
