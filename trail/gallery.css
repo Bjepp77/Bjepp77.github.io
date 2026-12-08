@@ -12,7 +12,7 @@
 .peaks .dots button[aria-current="true"]{background:#002E5D}
 .peaks small a{color:inherit}
 .peaks small{display:block;margin-top:6px;opacity:.6;font-size:10px;text-transform:none;letter-spacing:.02em}
-.peaks .look{position:absolute;top:0;right:0;padding:4px 10px;border:1.5px solid #002E5D;border-radius:14px;background:#FBFAF7;color:#002E5D;font:inherit;font-size:10px;cursor:pointer}
+.peaks .look{position:relative;z-index:2;display:block;margin:0 0 6px auto;padding:4px 10px;border:1.5px solid #002E5D;border-radius:14px;background:#FBFAF7;color:#002E5D;font:inherit;font-size:10px;cursor:pointer}
 .peaks .look:hover{background:#002E5D;color:#FBFAF7}
 .peaks .satcredit{display:none}
 .peaks[data-look="sat"] .satcredit{display:inline}
