@@ -9,7 +9,8 @@
 body{margin:0;background:#FBFAF7;color:#002E5D;font:500 12px/1.5 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;display:grid;place-items:center;min-height:100vh}
 figure{margin:0;width:min(560px,92vw)}
 .stage{position:relative;aspect-ratio:4/3}
-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+canvas.drag{cursor:grabbing}
 .nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border:1.5px solid #002E5D;border-radius:50%;background:#FBFAF7;color:#002E5D;font:inherit;font-size:16px;letter-spacing:0;cursor:pointer;display:grid;place-items:center}
 .nav:hover{background:#002E5D;color:#FBFAF7}
 .prev{left:0}.next{right:0}
@@ -52,7 +53,8 @@ const renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true})
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(30, 4/3, 10, 20000);
-const VIEW = new THREE.Vector3(Math.cos(.6), .45, Math.sin(.6)).normalize();
+let tilt = .42; // camera elevation angle, radians; vertical drag changes it
+const view = () => new THREE.Vector3(Math.cos(.6) * Math.cos(tilt), Math.sin(tilt), Math.sin(.6) * Math.cos(tilt));
 
 const vert = `varying float vh; varying vec3 vn;
   void main(){ vh = position.y; vn = normal; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`;
@@ -129,14 +131,28 @@ async function show(i) {
   const m = s.meta;
   nameEl.textContent = m.label ?? `${m.peak.name} · ${m.peak.ft.toLocaleString()} ft · ${m.routeName}`;
   noteEl.textContent = m.approx ? ' Upper route approximated from terrain.' : '';
-  camera.position.copy(VIEW).multiplyScalar(s.dist).add(s.target); camera.lookAt(s.target);
   t0 = visible ? performance.now() : null;
   load(idx + 1 < PEAKS.length ? idx + 1 : 0).catch(() => {});
 }
 document.querySelector('.prev').onclick = () => show(idx - 1);
 document.querySelector('.next').onclick = () => show(idx + 1);
 addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(idx - 1); if (e.key === 'ArrowRight') show(idx + 1); });
-canvas.addEventListener('click', () => t0 = performance.now());
+// drag to turn (and tilt); flick to spin. A tap with no drag replays the route.
+const IDLE = Math.PI * 2 / TURN; // rad per ms, counterclockwise seen from above
+let yaw = 0, vel = IDLE, drag = null;
+canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); canvas.classList.add('drag');
+  drag = {x: e.clientX, y: e.clientY, t: performance.now(), moved: 0, v: 0}; vel = 0; });
+canvas.addEventListener('pointermove', e => { if (!drag) return;
+  const now = performance.now(), dx = e.clientX - drag.x, dy = e.clientY - drag.y, dt = Math.max(1, now - drag.t);
+  yaw += dx * .008; tilt = Math.min(1.2, Math.max(.12, tilt + dy * .005));
+  drag.v = drag.v * .5 + (dx * .008 / dt) * .5; drag.moved += Math.abs(dx) + Math.abs(dy);
+  drag.x = e.clientX; drag.y = e.clientY; drag.t = now; });
+const release = () => { if (!drag) return; canvas.classList.remove('drag');
+  if (drag.moved < 6) { t0 = performance.now(); vel = IDLE; }
+  else vel = performance.now() - drag.t > 80 ? 0 : Math.max(-.03, Math.min(.03, drag.v)); // held still before letting go: no throw
+  drag = null; };
+canvas.addEventListener('pointerup', release); canvas.addEventListener('pointercancel', release);
+let last = performance.now();
 
 function size() { const r = canvas.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); }
 size(); addEventListener('resize', size);
@@ -150,7 +166,10 @@ function frame(now) {
   const k = reduce ? 1 : ease(Math.min(1, (now - (t0 ?? now)) / DRAW));
   cur.tube.setDrawRange(0, Math.round(Math.max(1, Math.round(k * cur.segs)) * cur.perSeg));
   ftEl.textContent = Math.round(cur.elevAt[Math.round(k * (cur.elevAt.length-1))] * 3.28084).toLocaleString() + ' ft';
-  cur.world.rotation.y = reduce ? 0 : now / TURN * Math.PI * 2; // counterclockwise seen from above
+  const dt = Math.min(64, now - last); last = now;
+  if (!drag) { yaw += vel * dt; const rest = reduce ? 0 : IDLE; vel = rest + (vel - rest) * Math.exp(-dt / 1500); } // a throw slows back to the idle turn
+  cur.world.rotation.y = yaw;
+  camera.position.copy(view()).multiplyScalar(cur.dist).add(cur.target); camera.lookAt(cur.target);
   renderer.render(scene, camera);
 }
 show(0); requestAnimationFrame(frame);
