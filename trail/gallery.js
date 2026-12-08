@@ -4,13 +4,13 @@ const BASE = new URL('.', import.meta.url).href; // data files sit next to this 
 
 // gallery order; fields missing from a peak's json fall back to these
 const PEAKS = [
+  {slug: 'sundance', label: "Sundance · Bishop's Bowl to Pipeline · Amy's Ridge to Wildwood"},
   {slug: 'sneffels', peak: {name: 'Mount Sneffels', ft: 14155}, routeName: 'South Slopes', label: 'Mount Sneffels · 14,155 ft · South Slopes'},
   {slug: 'shasta', label: 'Mount Shasta · 14,179 ft · Hotlum-Bolam'},
   {slug: 'timpanogos', label: 'Mount Timpanogos · 11,752 ft · Timpooneke'},
   {slug: 'imogen', label: 'Imogene Pass · 13,114 ft · Camp Bird to Tomboy'},
   {slug: 'nebo', label: 'Mount Nebo · 11,933 ft · North Peak trail'},
   {slug: 'pfeifferhorn', label: 'Pfeifferhorn · 11,326 ft · Red Pine'},
-  {slug: 'sundance', label: "Sundance · Bishop's Bowl to Pipeline · Amy's Ridge to Wildwood"},
 ];
 const SIZE = 1700, DRAW = 6000, TURN = 90000, EX = 1.6; // EX: vertical exaggeration
 
