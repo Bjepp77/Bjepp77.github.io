@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peaks · trail gallery</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gallery.css">
+<style>body{margin:0;background:#FBFAF7;display:grid;place-items:center;min-height:100vh}.peaks{width:min(560px,92vw)}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+</head>
+<body>
+<figure class="peaks" aria-roledescription="carousel" aria-label="Mountains I have climbed">
+  <div class="stage">
+    <canvas id="c" aria-label="3D terrain with the climbing route drawing in red. Click to replay."></canvas>
+    <button class="nav prev" aria-label="Previous mountain">‹</button>
+    <button class="nav next" aria-label="Next mountain">›</button>
+  </div>
+  <figcaption aria-live="polite"><span id="name"></span><span id="ft"></span></figcaption>
+  <div class="dots" id="dots"></div>
+  <small>Trails <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, ODbL. 3DEP terrain courtesy of the U.S. Geological Survey, via AWS Terrain Tiles.<span id="note"></span></small>
+</figure>
+<script type="module" src="gallery.js"></script>
+</body>
+</html>

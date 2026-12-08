@@ -1,0 +1,14 @@
+/* mountain gallery; scoped to .peaks */
+.peaks{margin:0;width:100%;max-width:560px;color:#002E5D;font:500 12px/1.5 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase}
+.peaks .stage{position:relative;aspect-ratio:4/3}
+.peaks canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+.peaks canvas.drag{cursor:grabbing}
+.peaks .nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;padding:0;border:1.5px solid #002E5D;border-radius:50%;background:#FBFAF7;color:#002E5D;font:inherit;font-size:16px;letter-spacing:0;cursor:pointer;display:grid;place-items:center}
+.peaks .nav:hover{background:#002E5D;color:#FBFAF7}
+.peaks .prev{left:0}.peaks .next{right:0}
+.peaks figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:10px}
+.peaks .dots{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.peaks .dots button{width:8px;height:8px;padding:0;border-radius:50%;border:1.5px solid #002E5D;background:none;cursor:pointer}
+.peaks .dots button[aria-current="true"]{background:#002E5D}
+.peaks small a{color:inherit}
+.peaks small{display:block;margin-top:6px;opacity:.6;font-size:10px;text-transform:none;letter-spacing:.02em}
