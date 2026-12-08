@@ -85,3 +85,10 @@ A second look drapes real imagery over the same terrain. Toggle "Satellite / Map
 - Timpanogos, Nebo, Pfeifferhorn: Sentinel-2 cloudless 2016 by EOX (CC BY 4.0), 10 m. The NAIP Utah capture in the USGS service is snow-covered, so it was rejected. EOX 2018 and later years look better but are CC BY-NC-SA 4.0.
 - Imagery is loaded only when the satellite look is on. Walls are a flat earth tone; contour lines are off.
 - Fetch scripts (`naip.py`, `s2.py`, bounds capture `sat.py`) are in the session scratchpad, not the repo.
+
+## Sundance (owner, 2026-12-08)
+A 7th slide: Sundance Mountain Resort, front and back mountain, with the owner's two favourite runs in red.
+- Bishop's Bowl to Pipeline (1.33 km): Bishop's Bowl, a short Shauna's link, Pipeline.
+- Amy's Ridge to Wildwood (2.55 km): Amy's Ridge, Junior's, Bearclaw to Red's lift base, Long Hollow to Flathead lift base, two unnamed runs to the Wildwood lift base. The links between the named runs are a guess from the OSM piste graph.
+- Every other OSM downhill run is a faint white line; the 7 chairlifts are dark straight lines. Caption shows total length instead of live elevation.
+- `sundance.json` adds `routes`, `routeNames`, `runs`, `lifts` and `km` as a list. Imagery: NAIP (fall capture, cut runs visible).

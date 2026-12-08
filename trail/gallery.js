@@ -10,6 +10,7 @@ const PEAKS = [
   {slug: 'imogen', label: 'Imogene Pass · 13,114 ft · Camp Bird to Tomboy'},
   {slug: 'nebo', label: 'Mount Nebo · 11,933 ft · North Peak trail'},
   {slug: 'pfeifferhorn', label: 'Pfeifferhorn · 11,326 ft · Red Pine'},
+  {slug: 'sundance', label: "Sundance · Bishop's Bowl to Pipeline · Amy's Ridge to Wildwood"},
 ];
 const SIZE = 1700, DRAW = 6000, TURN = 90000, EX = 1.6; // EX: vertical exaggeration
 
@@ -69,24 +70,33 @@ async function build(cfg) {
   wall(edge(w, i => [toX(i), toZ(0), E(i,0)])); wall(edge(w, i => [toX(i), toZ(h-1), E(i,h-1)]));
   wall(edge(h, i => [toX(0), toZ(i), E(0,i)])); wall(edge(h, i => [toX(w-1), toZ(i), E(w-1,i)]));
 
-  // trail: resample every ~2 m of map distance (capped at 4000 pts), drape slightly above ground
-  const R = meta.route, pts = [];
-  let len = 0; for (let i = 1; i < R.length; i++) len += Math.hypot(R[i][0]-R[i-1][0], R[i][1]-R[i-1][1]) * mpp;
-  const stepM = Math.max(2, len / 4000), lift = 3 * Math.max(1, mpp / 7.5);
-  for (let i = 1; i < R.length; i++) {
-    const [ax, ay] = R[i-1], [bx, by] = R[i], n = Math.max(1, Math.ceil(Math.hypot(bx-ax, by-ay) * mpp / stepM));
-    for (let k = 0; k < n; k++) { const gx = ax + (bx-ax)*k/n, gy = ay + (by-ay)*k/n; pts.push(new THREE.Vector3(toX(gx), Eb(gx, gy) + lift, toZ(gy))); }
-  }
-  const L = R[R.length-1]; pts.push(new THREE.Vector3(toX(L[0]), Eb(L[0], L[1]) + lift, toZ(L[1])));
-  const f = SIZE / Math.max(W, D), segs = Math.min(pts.length * 2, 6000);
-  const tube = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), segs, 7 / f, 6, false);
-  world.add(new THREE.Mesh(tube, new THREE.MeshBasicMaterial({color: '#E4002B'})));
+  // trails: resample every ~2 m of map distance (capped at 4000 pts), drape slightly above ground.
+  // A peak has one route; a resort json may carry several in routes, plus faint context runs and lifts.
+  const lift = 3 * Math.max(1, mpp / 7.5), f = SIZE / Math.max(W, D);
+  const drape = (R, cap = 4000) => { const pts = [];
+    let len = 0; for (let i = 1; i < R.length; i++) len += Math.hypot(R[i][0]-R[i-1][0], R[i][1]-R[i-1][1]) * mpp;
+    const stepM = Math.max(2, len / cap);
+    for (let i = 1; i < R.length; i++) {
+      const [ax, ay] = R[i-1], [bx, by] = R[i], n = Math.max(1, Math.ceil(Math.hypot(bx-ax, by-ay) * mpp / stepM));
+      for (let k = 0; k < n; k++) { const gx = ax + (bx-ax)*k/n, gy = ay + (by-ay)*k/n; pts.push(new THREE.Vector3(toX(gx), Eb(gx, gy) + lift, toZ(gy))); }
+    }
+    const L = R[R.length-1]; pts.push(new THREE.Vector3(toX(L[0]), Eb(L[0], L[1]) + lift, toZ(L[1]))); return pts; };
+  const red = new THREE.MeshBasicMaterial({color: '#E4002B'});
+  const tubes = (meta.routes ?? [meta.route]).map(R => { const pts = drape(R), segs = Math.min(pts.length * 2, 6000);
+    const geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), segs, 7 / f, 6, false);
+    world.add(new THREE.Mesh(geo, red)); return {geo, segs, perSeg: geo.index.count / segs, pts}; });
+  const ctx = new THREE.MeshBasicMaterial({color: '#FFFFFF', transparent: true, opacity: .75});
+  for (const R of meta.runs ?? []) { const pts = drape(R, 400); if (pts.length > 1) world.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), pts.length, 3 / f, 4, false), ctx)); }
+  const cable = new THREE.MeshBasicMaterial({color: '#1B1B1B'});
+  for (const [a, b] of meta.lifts ?? []) { const up = 12 * EX, A = new THREE.Vector3(toX(a[0]), Eb(a[0], a[1]) + up, toZ(a[1])), B = new THREE.Vector3(toX(b[0]), Eb(b[0], b[1]) + up, toZ(b[1]));
+    world.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(A, B), 1, 2.5 / f, 4, false), cable)); }
+  const pts = tubes[0].pts;
 
   world.scale.setScalar(f);
   // frame: fit the block's bounding sphere, so any shape stays in view while it turns
   const sph = new THREE.Box3().setFromObject(world).getBoundingSphere(new THREE.Sphere());
   const s = {uni, slug: cfg.slug};
-  return Object.assign(s, {world, meta, tube, segs, perSeg: tube.index.count / segs, elevAt: pts.map(v => (v.y - lift) / EX + meta.base), target: sph.center, dist: sph.radius / Math.sin(THREE.MathUtils.degToRad(15)) * .92});
+  return Object.assign(s, {world, meta, tubes, elevAt: pts.map(v => (v.y - lift) / EX + meta.base), target: sph.center, dist: sph.radius / Math.sin(THREE.MathUtils.degToRad(15)) * .92});
 }
 
 // imagery loads only when the satellite look is on; one shared uniform object per peak feeds top and walls
@@ -146,8 +156,9 @@ function frame(now) {
   requestAnimationFrame(frame);
   if (!visible || !cur) return;
   const k = reduce ? 1 : ease(Math.min(1, (now - (t0 ?? now)) / DRAW));
-  cur.tube.setDrawRange(0, Math.round(Math.max(1, Math.round(k * cur.segs)) * cur.perSeg));
-  ftEl.textContent = Math.round(cur.elevAt[Math.round(k * (cur.elevAt.length-1))] * 3.28084).toLocaleString() + ' ft';
+  for (const t of cur.tubes) t.geo.setDrawRange(0, Math.round(Math.max(1, Math.round(k * t.segs)) * t.perSeg));
+  ftEl.textContent = cur.tubes.length > 1 ? cur.meta.km.reduce((a, b) => a + b, 0).toFixed(1) + ' km' // several runs: total length, not one elevation
+    : Math.round(cur.elevAt[Math.round(k * (cur.elevAt.length-1))] * 3.28084).toLocaleString() + ' ft';
   const dt = Math.min(64, now - last); last = now;
   if (!drag) { yaw += vel * dt; const rest = reduce ? 0 : IDLE; vel = rest + (vel - rest) * Math.exp(-dt / 1500); } // a throw slows back to the idle turn
   cur.world.rotation.y = yaw;
