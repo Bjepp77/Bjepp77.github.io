@@ -89,6 +89,6 @@ A second look drapes real imagery over the same terrain. Toggle "Satellite / Map
 ## Sundance (owner, 2026-12-08)
 A 7th slide: Sundance Mountain Resort, front and back mountain, with the owner's two favourite runs in red.
 - Bishop's Bowl to Pipeline (1.33 km): Bishop's Bowl, a short Shauna's link, Pipeline.
-- Amy's Ridge to Wildwood (2.55 km): Amy's Ridge, Junior's, Bearclaw to Red's lift base, Long Hollow to Flathead lift base, two unnamed runs to the Wildwood lift base. The links between the named runs are a guess from the OSM piste graph.
+- Amy's Ridge to Wildwood (2.49 km, owner-confirmed line): Amy's Ridge, Badlands to Red's lift base, Long Hollow to Flathead lift base, then on to the Wildwood lift base. In OSM, Badlands branches off Grizzly Ridge, so the line uses 228 m of Grizzly Ridge to reach it. The last 485 m (two unnamed runs) and the short Shauna's link on Bishop's are from the OSM piste graph.
 - Every other OSM downhill run is a faint white line; the 7 chairlifts are dark straight lines. Caption shows total length instead of live elevation.
 - `sundance.json` adds `routes`, `routeNames`, `runs`, `lifts` and `km` as a list. Imagery: NAIP (fall capture, cut runs visible).
