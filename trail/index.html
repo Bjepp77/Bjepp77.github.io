@@ -8,7 +8,7 @@
 <style>
 body{margin:0;background:#FBFAF7;color:#002E5D;font:500 12px/1.5 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;display:grid;place-items:center;min-height:100vh}
 figure{margin:0;width:min(560px,92vw)}
-.stage{position:relative;aspect-ratio:4/3;background:#0E1C2C;border:2px solid #002E5D}
+.stage{position:relative;aspect-ratio:4/3}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:10px}
 small a{color:inherit}
@@ -34,22 +34,26 @@ const W = (w-1) * mpp, D = (h-1) * mpp, floor = base - 120;
 const toX = gx => gx * mpp - W/2, toZ = gy => gy * mpp - D/2;
 
 const canvas = document.getElementById('c');
-const renderer = new THREE.WebGLRenderer({canvas, antialias: true});
+const renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true});
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 const scene = new THREE.Scene();
-scene.background = new THREE.Color('#0E1C2C');
+const world = new THREE.Group(); scene.add(world);
 const camera = new THREE.PerspectiveCamera(30, 4/3, 10, 20000);
 
-// one material for top and sides: contour every 40 m, from world height
+// one material for top and sides: elevation ramp (pale low, navy summit) plus a contour every 40 m
 const contour = new THREE.ShaderMaterial({
-  uniforms: {step: {value: 40}, ink: {value: new THREE.Color('#FBFAF7')}, ground: {value: new THREE.Color('#13253A')}},
+  uniforms: {step: {value: 40}, top: {value: 720}},
   vertexShader: `varying float vh; varying vec3 vn;
     void main(){ vh = position.y; vn = normal; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`,
-  fragmentShader: `uniform float step; uniform vec3 ink; uniform vec3 ground; varying float vh; varying vec3 vn;
+  fragmentShader: `uniform float step; uniform float top; varying float vh; varying vec3 vn;
+    vec3 ramp(float e){ vec3 a=vec3(.933,.949,.965), b=vec3(.725,.800,.878), c=vec3(.369,.522,.682), d=vec3(0.,.180,.365);
+      return e<.33 ? mix(a,b,e/.33) : e<.66 ? mix(b,c,(e-.33)/.33) : mix(c,d,(e-.66)/.34); }
     void main(){ float t = vh/step; float d = abs(fract(t-.5)-.5)/max(fwidth(t),.002);
       float line = 1. - smoothstep(.6, 1.6, d);
       float shade = .75 + .25*clamp(dot(normalize(vn), normalize(vec3(-.4,1.,.3))),0.,1.);
-      gl_FragColor = vec4(mix(ground*shade, ink, line*.5), 1.); }`,
+      vec3 col = ramp(clamp(vh/top,0.,1.))*shade; float lum = dot(col, vec3(.3,.59,.11));
+      vec3 lc = lum < .35 ? mix(col, vec3(1.), .4) : col*.7;
+      gl_FragColor = vec4(mix(col, lc, line*.8), 1.); }`,
   side: THREE.DoubleSide
 });
 
@@ -58,14 +62,14 @@ const g = new THREE.PlaneGeometry(W, D, w-1, h-1); g.rotateX(-Math.PI/2);
 const p = g.attributes.position;
 for (let i = 0; i < p.count; i++) { const gx = i % w, gy = Math.floor(i / w); p.setY(i, H(gx, gy) - base); }
 g.computeVertexNormals();
-scene.add(new THREE.Mesh(g, contour));
+world.add(new THREE.Mesh(g, contour));
 
 // skirt: four walls from floor to the edge heights, same contour shader makes the stacked lines
 function wall(points) {
   const pos = [], idx = [];
   points.forEach(([x, z, y], i) => { pos.push(x, floor - base, z, x, y, z); if (i) { const a = (i-1)*2; idx.push(a, a+1, a+2, a+1, a+3, a+2); } });
   const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); wg.setIndex(idx); wg.computeVertexNormals();
-  scene.add(new THREE.Mesh(wg, contour));
+  world.add(new THREE.Mesh(wg, contour));
 }
 const edge = (n, f) => Array.from({length: n}, (_, i) => f(i));
 wall(edge(w, i => [toX(i), toZ(0), H(i,0)-base]));
@@ -84,11 +88,11 @@ const last = R[R.length-1]; pts.push(new THREE.Vector3(toX(last[0]), Hb(last[0],
 const segs = pts.length * 2;
 const tube = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), segs, 7, 6, false);
 const trail = new THREE.Mesh(tube, new THREE.MeshBasicMaterial({color: '#E4002B'}));
-scene.add(trail);
+world.add(trail);
 const total = tube.index.count, perSeg = total / segs;
 const elevAt = pts.map(v => v.y + base - 3);
 
-// camera: fixed three-quarter view from the south-east
+// camera: fixed three-quarter view; the block turns counterclockwise (seen from above), one turn per 90 s
 const target = new THREE.Vector3(0, 150, 0), dist = 3800;
 function place(a) { camera.position.set(Math.cos(a) * dist, 1800, Math.sin(a) * dist); camera.lookAt(target); }
 function size() { const r = canvas.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); }
@@ -108,6 +112,7 @@ function frame(now) {
   const n = Math.max(1, Math.round(k * segs));
   tube.setDrawRange(0, Math.round(n * perSeg));
   ftEl.textContent = Math.round(elevAt[Math.min(pts.length-1, Math.round(k * (pts.length-1)))] * 3.28084).toLocaleString() + ' ft';
+  world.rotation.y = reduce ? 0 : now / 1000 * Math.PI * 2 / 90;
   place(.6);
   renderer.render(scene, camera);
 }

@@ -33,16 +33,17 @@ Every number on screen traces to a named public source, and the attribution is v
 - **Contours.**
   - One shader for the top and the four side walls, with a line every 40 m of world height.
   - Width uses `fwidth`, clamped with `max(fwidth(t), .002)` so lines do not blow up on flat ground.
-  - Lines are 50% #FBFAF7 over a #0E1C2C block, so the red stands out.
+  - Colour (owner, 2026-12-07): elevation ramp from pale #EEF2F6 at the valley floor to navy #002E5D at the summit, on a transparent stage for a white page. Lines are a darker shade of the ramp, lighter on the navy top.
 - **Trail.**
-  - Red #E4002B, the only new colour. Contrast is 3.55:1 on #0E1C2C, which passes the 3:1 for graphics. Never use it for text.
+  - Red #E4002B, the only new colour. Never use it for text.
   - Mockup: route resampled every 2 m, draped 3 m above the ground, drawn as a tube grown with `setDrawRange`.
   - Final build: draw the trail inside the terrain shader from a baked distance-to-route plus arclength texture, with `arclen < t`. This removes clipping into convex ground.
 - **Motion.**
   - Draw once over 6 s, eased, when the block scrolls into view. Then hold the full route.
-  - No loop and no orbit. A click replays the draw.
+  - No draw loop. A click replays the draw.
+  - Owner, 2026-12-07: the block turns slowly counterclockwise (seen from above), one turn per 90 s. This overrides the committee's no-orbit ruling.
   - Reduced motion: render the final frame once and stop.
-- **Camera.** Fixed three-quarter view from the south-east. No user controls.
+- **Camera.** Fixed three-quarter view from the south-east; the block turns under it. No user controls.
 - **Placement.**
   - One block in the colophon (`.colo`), columns 1 to 9 under the thesis.
   - Not a ledger spread: that would break the fixed "8" and "/ VIII" counts. Not the hero: it is already full.
@@ -61,7 +62,8 @@ Every number on screen traces to a named public source, and the attribution is v
 ## Considered and rejected
 - AllTrails data and maps: barred by its terms.
 - GIF or MP4: blurry, no crispness, and similar weight.
-- A looping draw with an orbit: noise on a hiring page.
+- A looping draw: noise on a hiring page.
+- The dark #0E1C2C block: elevation was hard to read, and the page is light.
 - A 9th ledger spread, or the hero: both break the existing layout.
 - "Southwest Ridge" caption: the wrong route.
 
