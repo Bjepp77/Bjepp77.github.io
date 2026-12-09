@@ -49,15 +49,16 @@ img{max-width:100%;display:block}
 .pill.solid{background:var(--ink);color:var(--bone)}
 .pill:hover{background:var(--hi);border-color:var(--ink);color:var(--hi-fg)}
 .plain{text-underline-offset:5px}
-.toc-wrap{padding:28px var(--gut) 8px;border-bottom:2px solid var(--ink)}
 .hero .peaks{justify-self:center}
-.toc ol{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--rule)}
-.toc a{display:flex;align-items:baseline;gap:22px;text-decoration:none;padding:15px 0;border-top:1px solid var(--rule);font-size:clamp(17px,1.35vw,21px)}
-.toc .n{flex:none;font:500 13px/1 "IBM Plex Mono",monospace;color:var(--mute);padding:4px 6px}
-.toc .t{flex:1}
-.toc .go{opacity:0;transition:opacity .2s}
-.toc a:hover .n,.toc a:focus-visible .n{background:var(--hi);color:var(--hi-fg)}
-.toc a:hover .go,.toc a:focus-visible .go{opacity:1}
+/* mock: aurora video behind the hero (owner, 2026-12-09) */
+.hero.vid{position:relative;isolation:isolate;color:var(--bone);--rule:var(--bone-rule);--mute:var(--bone-mute);--link:var(--glow)}
+.hero.vid .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero.vid::before{content:"";position:absolute;inset:0;background:rgba(14,28,44,.35);z-index:-1}
+.hero.vid .pill{border-color:var(--bone)}.hero.vid .pill.solid{background:var(--bone);color:var(--ink)}
+.hero.vid .head{border-color:var(--bone)}
+.shot.split{display:grid;grid-template-columns:1fr 1fr;background:#fff}.shot.split img{object-fit:contain;object-position:center}.shot.split img:first-child{background:#1E1F25;border-right:2px solid var(--bone)}
+.hero.vid .peaks .dots button{border-color:var(--bone)}.hero.vid .peaks .dots button[aria-current="true"]{background:var(--bone)}
+.hero.vid .peaks figcaption,.hero.vid .peaks .credit,.hero.vid .peaks small{color:var(--bone)}
 /* spreads */
 .spread{position:relative;display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;row-gap:24px;padding:72px var(--gut) 88px;border-bottom:2px solid var(--ink);overflow:hidden}
 .spread[hidden]{display:none}
@@ -105,11 +106,13 @@ img{max-width:100%;display:block}
 /* colophon */
 .colo{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;padding:72px var(--gut);border-bottom:2px solid var(--ink)}
 .colo .thesis{grid-column:1/9;margin:0;font:600 clamp(32px,4.6vw,72px)/1.05 Fraunces,serif;font-variation-settings:"opsz" 144;letter-spacing:-.03em;text-wrap:balance}
-.colo .roles{grid-column:10/13;font-size:15px}
 .colo h3{margin:0 0 8px;color:var(--mute)}
-.colo ul{list-style:none;margin:0 0 26px;padding:0}
-.colo li{padding:8px 0;border-top:1px solid var(--rule)}
-.colo li b{display:block;font-weight:600}.colo li span{color:var(--mute)}
+.colo .tl{grid-column:9/13;align-self:start;font-size:15px;border:2px solid var(--ink);background:#fff;padding:26px 28px 6px}
+.tl ol{list-style:none;margin:0 0 22px;padding:0 0 0 22px;border-left:2px solid var(--rule)}
+.tl li{position:relative;padding:0 0 16px}
+.tl li::before{content:"";position:absolute;left:-29px;top:6px;width:10px;height:10px;border-radius:50%;border:2px solid var(--ink);background:#fff}
+.tl li.now::before{background:var(--ink)}
+.tl li b{display:block;font-weight:600}.tl li span{color:var(--mute)}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;padding:26px var(--gut) 40px;color:var(--mute);font-size:15px}
 /* folio */
 .folio{position:fixed;right:18px;bottom:18px;background:var(--ink);color:var(--bone);padding:10px 12px;z-index:5;display:none}
@@ -138,9 +141,10 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;p
   .a .why,.c .why,.d .why{font-size:clamp(24px,7vw,32px);margin-top:14px}
   .d .txt,.d .shot{margin-top:18px}
   .a .shot,.b .shot,.c .shot,.d .shot{aspect-ratio:16/10}
+  .shot.split{grid-template-columns:1fr;aspect-ratio:auto}.shot.split img{height:auto}.shot.split img:first-child{border-right:0;border-bottom:2px solid var(--bone)}
   .colo{padding:48px var(--gut)}
-  .colo .thesis,.colo .roles{grid-column:1/13}
-  .colo .roles{margin-top:36px}
+  .colo .thesis,.colo .tl{grid-column:1/13}
+  .colo .tl{margin-top:36px}
   .folio{right:12px;bottom:12px;padding:8px 10px}
 }
 </style>
@@ -154,11 +158,12 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;p
   <nav aria-label="Primary"><a href="#work">Work</a><a href="#about">Thesis</a><a href="/ask">Ask</a><a class="keep" href="/book">Book a meeting</a></nav>
 </header>
 
-<section class="hero">
+<section class="hero vid">
+  <video class="bgv" autoplay muted loop playsinline preload="auto" poster="img/hero/poster.jpg" aria-hidden="true"><source src="img/hero/hero-720.mp4" type="video/mp4" media="(max-width: 760px)"><source src="img/hero/hero-1280.mp4" type="video/mp4"></video>
   <div class="name">
     <h1><span>Brandon</span> <span class="l2">Jeppson <img class="head" src="brandon.jpg" alt="" width="480" height="480"></span></h1>
     <div class="links">
-      <a class="pill solid" href="#all">See all 8 <span aria-hidden="true">↓</span></a>
+      <a class="pill solid" href="#work">See my work <span aria-hidden="true">↓</span></a>
       <a class="plain mono" href="resume.pdf">Resume</a>
       <a class="plain mono" href="https://www.linkedin.com/in/bjepp">LinkedIn</a>
     </div>
@@ -175,25 +180,27 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;p
   </figure>
 </section>
 
-<div class="toc-wrap" id="all">
-  <nav class="toc" aria-label="Shipped, newest first">
+<section class="colo" id="about">
+  <p class="thesis rv">Start with the customer. Check the data. Earn the conviction. Then build something people can actually use.</p>
+  <aside class="tl rv" id="experience" aria-label="Timeline">
+    <h3 class="mono">Now</h3>
     <ol>
-      <li><a href="#p1"><span class="n">01</span><span class="t">agent-jepp-toolkit</span><span class="go" aria-hidden="true">→</span></a></li>
-      <li><a href="#p2"><span class="n">02</span><span class="t">Ends of the Earth</span><span class="go" aria-hidden="true">→</span></a></li>
-      <li><a href="#p3"><span class="n">03</span><span class="t">SwoleQuest</span><span class="go" aria-hidden="true">→</span></a></li>
-      <li><a href="#p4"><span class="n">04</span><span class="t">/book scheduler</span><span class="go" aria-hidden="true">→</span></a></li>
-      <li><a href="#p5"><span class="n">05</span><span class="t">Trade Scout</span><span class="go" aria-hidden="true">→</span></a></li>
-      <li><a href="#p6"><span class="n">06</span><span class="t">Thrift Scout</span><span class="go" aria-hidden="true">→</span></a></li>
-      <li><a href="#p7"><span class="n">07</span><span class="t">Walnut</span><span class="go" aria-hidden="true">→</span></a></li>
-      <li><a href="#p8"><span class="n">08</span><span class="t">aifoundry.byu.edu</span><span class="go" aria-hidden="true">→</span></a></li>
+      <li class="now"><b>Director of Product</b><span>AI Foundry @ BYU</span></li>
+      <li class="now"><b>Portfolio Strategy Intern</b><span>Breckenridge Pharmaceutical</span></li>
+      <li class="now"><b>MBA, April 2027</b><span>BYU Marriott</span></li>
     </ol>
-  </nav>
-</div>
+    <h3 class="mono">Before</h3>
+    <ol>
+      <li><b>Account Executive</b><span>Awardco</span></li>
+      <li><b>Founding SDR</b><span>Fiddle</span></li>
+    </ol>
+  </aside>
+</section>
 
 <main id="work">
-  <article class="spread a" id="p1" data-n="I" data-tags="ai source">
-    <p class="num rv" aria-hidden="true">01</p>
-    <a class="shot rv" href="https://github.com/Bjepp77/agent-jepp-toolkit"><img src="img/projects/jeppos.png" alt="Jepp.OS architecture: a Manager over department leads and workers, with inbox, handoffs, reviewer and hooks" loading="lazy"></a>
+  <article class="spread b dark" id="p1" data-n="I" data-tags="ai source">
+    <a class="shot split rv" href="https://github.com/Bjepp77/agent-jepp-toolkit"><img src="img/projects/toolkit-demo.jpg" alt="agent-jepp-toolkit in the terminal: install, a blocked git push, all 35 tests passing" loading="lazy"><img src="img/projects/jeppos.png" alt="Jepp.OS architecture: a Manager over department leads and workers, with inbox, handoffs, reviewer and hooks" loading="lazy"></a>
+    <p class="num hollow rv" aria-hidden="true">01</p>
     <div class="txt rv">
       <p class="date mono">No. 01 · Oct 2026 · updated Nov</p>
       <h2><a href="https://github.com/Bjepp77/agent-jepp-toolkit">agent-jepp-toolkit</a></h2>
@@ -204,11 +211,24 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;p
     <p class="why rv">I wanted my agents to move fast without ever pushing work I didn&#39;t approve or committing a secret.</p>
   </article>
 
-  <article class="spread b dark" id="p2" data-n="II" data-tags="live source">
-    <a class="shot rv" href="https://bjepp77.github.io/ends-of-the-earth/"><img src="img/projects/ends-of-the-earth.jpg" alt="Ends of the Earth: world map with a welcome tour and a trail panel" loading="lazy"></a>
-    <p class="num hollow rv" aria-hidden="true">02</p>
+  <article class="spread a" id="p2" data-n="II" data-tags="live">
+    <p class="num rv" aria-hidden="true">02</p>
+    <a class="shot rv" href="https://foundryfloral.com"><img src="img/projects/foundry-floral.jpg" alt="Foundry Floral homepage: a bride framed by white garden roses, headline Florals that feel like poetry" loading="lazy"></a>
     <div class="txt rv">
-      <p class="date mono">No. 02 · Oct 2026 · updated Nov</p>
+      <p class="date mono">No. 02 · Sep 2026 · updated Nov</p>
+      <h2><a href="https://foundryfloral.com">Foundry Floral</a></h2>
+      <p class="what">The website for Foundry Floral, a wedding and event florist studio in Alpine, Utah: services, pricing, gallery and an inquiry form.</p>
+      <div class="meta mono"><span class="live">Live</span><span>HTML</span><span>Tally</span></div>
+      <div class="acts"><a href="https://foundryfloral.com">Visit ↗</a></div>
+    </div>
+    <p class="why rv">A florist sells with photos, so I built a site that puts the work first and makes the inquiry one click away.</p>
+  </article>
+
+  <article class="spread c" id="p3" data-n="III" data-tags="live source">
+    <a class="shot rv" href="https://bjepp77.github.io/ends-of-the-earth/"><img src="img/projects/ends-of-the-earth.jpg" alt="Ends of the Earth: world map with a welcome tour and a trail panel" loading="lazy"></a>
+    <p class="num hollow rv" aria-hidden="true">03</p>
+    <div class="txt rv">
+      <p class="date mono">No. 03 · Oct 2026 · updated Nov</p>
       <h2><a href="https://bjepp77.github.io/ends-of-the-earth/">Ends of the Earth</a></h2>
       <p class="what">A daily geography game on Church history and temples. Pin the answer, score by distance.</p>
       <div class="meta mono"><span class="live">Live</span><span>HTML</span><span>GitHub Pages</span></div>
@@ -217,11 +237,24 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;p
     <p class="why rv">Most of us know the first answer, so I wanted a game that rewards the one you only reach by remembering a mission call or a map in the back of your scriptures.</p>
   </article>
 
-  <article class="spread c" id="p3" data-n="III" data-tags="live">
-    <a class="shot rv" href="https://bjepp77.github.io/swolequest/"><img src="img/projects/swolequest.jpg" alt="SwoleQuest title screen with a pixel-art lifter" loading="lazy"></a>
-    <p class="num hollow rv" aria-hidden="true">03</p>
+  <article class="spread d" id="p4" data-n="IV" data-tags="ai">
+    <p class="num rv" aria-hidden="true">04</p>
+    <p class="why rv">I wanted the searching done for me, so all I do each morning is read a short report and bid or move on.</p>
     <div class="txt rv">
-      <p class="date mono">No. 03 · Sep 2026</p>
+      <p class="date mono">No. 04 · 2026</p>
+      <h2><a href="https://github.com/Bjepp77/thrift-scout-public">Thrift Scout</a></h2>
+      <p class="what">An autonomous sourcing agent for resale inventory.</p>
+      <div class="meta mono"><span>Python</span><span>Agent</span><span>Open source</span></div>
+      <div class="acts"><a href="https://github.com/Bjepp77/thrift-scout-public">Source ↗</a></div>
+    </div>
+    <a class="shot rv" href="https://github.com/Bjepp77/thrift-scout-public"><img src="img/projects/thrift-scout.png" alt="Thrift Scout morning report of matching listings, sample data" loading="lazy"></a>
+  </article>
+
+  <article class="spread a" id="p5" data-n="V" data-tags="live">
+    <p class="num rv" aria-hidden="true">05</p>
+    <a class="shot rv" href="https://bjepp77.github.io/swolequest/"><img src="img/projects/swolequest.jpg" alt="SwoleQuest title screen with a pixel-art lifter" loading="lazy"></a>
+    <div class="txt rv">
+      <p class="date mono">No. 05 · Sep 2026</p>
       <h2><a href="https://bjepp77.github.io/swolequest/">SwoleQuest</a></h2>
       <p class="what">A nostalgic, retro workout ecosystem in 16-bit style.</p>
       <div class="meta mono"><span class="live">Live</span><span>HTML</span><span>GitHub Pages</span></div>
@@ -230,63 +263,24 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;p
     <p class="why rv">Most workout trackers feel like tax software with dumbbells, and my bet is that people keep training when they can see their progress.</p>
   </article>
 
-  <article class="spread d" id="p4" data-n="IV" data-tags="live source">
-    <p class="num rv" aria-hidden="true">04</p>
-    <p class="why rv">I wanted to find out if I could build the scheduler I&#39;d otherwise pay for, start to finish.</p>
-    <div class="txt rv">
-      <p class="date mono">No. 04 · Sep 2026</p>
-      <h2><a href="/book">/book scheduler</a></h2>
-      <p class="what">A Calendly-style scheduler built from scratch: free/busy, slot holds, Meet links, invites. Lives in the same repo as this site.</p>
-      <div class="meta mono"><span class="live">Live</span><span>JavaScript</span><span>Serverless</span></div>
-      <div class="acts"><a href="/book">Book a slot ↗</a><a href="https://github.com/Bjepp77/Bjepp77.github.io">Source ↗</a></div>
-    </div>
-    <a class="shot rv" href="/book"><img src="img/projects/book.jpg" alt="The booking page" loading="lazy"></a>
-  </article>
-
-  <article class="spread a" id="p5" data-n="V" data-tags="source">
-    <p class="num rv" aria-hidden="true">05</p>
-    <a class="shot rv" href="https://github.com/Bjepp77/trade-scout"><img src="img/projects/trade-scout.png" alt="Trade Scout pricing a sample trade under four value sources, with per-source verdicts" loading="lazy"></a>
-    <div class="txt rv">
-      <p class="date mono">No. 05 · Aug 2026 · updated Nov</p>
-      <h2><a href="https://github.com/Bjepp77/trade-scout">Trade Scout</a></h2>
-      <p class="what">A local dynasty fantasy football trade evaluator. It prices every trade against several value sources and returns a consensus verdict.</p>
-      <div class="meta mono"><span>Python</span><span>Decision tool</span><span>Open source</span></div>
-      <div class="acts"><a href="https://github.com/Bjepp77/trade-scout">Source ↗</a></div>
-    </div>
-    <p class="why rv">Every trade calculator gives you one confident number and they often disagree, so I wanted to see all four side by side before I trade.</p>
-  </article>
-
-  <article class="spread b dark" id="p6" data-n="VI" data-tags="ai">
-    <a class="shot rv" href="https://github.com/Bjepp77/thrift-scout-public"><img src="img/projects/thrift-scout.png" alt="Thrift Scout morning report of matching listings, sample data" loading="lazy"></a>
+  <article class="spread b dark" id="p6" data-n="VI" data-tags="ai source">
+    <a class="shot rv" href="https://github.com/Bjepp77/walnut"><img src="img/projects/walnut.png" alt="Walnut dashboard with dictation and reading activity, sample data" loading="lazy"></a>
     <p class="num hollow rv" aria-hidden="true">06</p>
     <div class="txt rv">
-      <p class="date mono">No. 06 · 2026</p>
-      <h2><a href="https://github.com/Bjepp77/thrift-scout-public">Thrift Scout</a></h2>
-      <p class="what">An autonomous sourcing agent for resale inventory.</p>
-      <div class="meta mono"><span>Python</span><span>Agent</span><span>Open source</span></div>
-      <div class="acts"><a href="https://github.com/Bjepp77/thrift-scout-public">Source ↗</a></div>
-    </div>
-    <p class="why rv">I wanted the searching done for me, so all I do each morning is read a short report and bid or move on.</p>
-  </article>
-
-  <article class="spread d" id="p7" data-n="VII" data-tags="ai source">
-    <p class="num rv" aria-hidden="true">07</p>
-    <p class="why rv">The good dictation tools all send your voice to someone else&#39;s server, so I built one that runs on my own Mac.</p>
-    <div class="txt rv">
-      <p class="date mono">No. 07 · Jul 2026 · updated Oct</p>
+      <p class="date mono">No. 06 · Jul 2026 · updated Oct</p>
       <h2><a href="https://github.com/Bjepp77/walnut">Walnut</a></h2>
       <p class="what">Private, local voice dictation and narration for macOS. Whisper on your own silicon: no cloud, no keys, no subscription.</p>
       <div class="meta mono"><span>Python</span><span>On-device AI</span><span>Open source</span></div>
       <div class="acts"><a href="https://github.com/Bjepp77/walnut">Source ↗</a></div>
     </div>
-    <a class="shot rv" href="https://github.com/Bjepp77/walnut"><img src="img/projects/walnut.png" alt="Walnut dashboard with dictation and reading activity, sample data" loading="lazy"></a>
+    <p class="why rv">The good dictation tools all send your voice to someone else&#39;s server, so I built one that runs on my own Mac.</p>
   </article>
 
-  <article class="spread c" id="p8" data-n="VIII" data-tags="live ai">
+  <article class="spread c" id="p7" data-n="VII" data-tags="live ai">
     <a class="shot rv" href="https://aifoundry.byu.edu"><img src="img/projects/aifoundry.jpg" alt="The AI Foundry at BYU homepage" loading="lazy"></a>
-    <p class="num hollow rv" aria-hidden="true">08</p>
+    <p class="num hollow rv" aria-hidden="true">07</p>
     <div class="txt rv">
-      <p class="date mono">No. 08 · May 2026 · ongoing</p>
+      <p class="date mono">No. 07 · May 2026 · ongoing</p>
       <h2><a href="https://aifoundry.byu.edu">aifoundry.byu.edu</a></h2>
       <p class="what">The AI Foundry studio site. I played a major role in designing and building it, in TypeScript on Supabase and Vercel.</p>
       <div class="meta mono"><span class="live">Live</span><span>TypeScript</span><span>Supabase</span><span>Vercel</span></div>
@@ -295,23 +289,6 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;p
     <p class="why rv">The AI Foundry needed a real home online, and as its Director of Product I played a major role in the designing and building process.</p>
   </article>
 </main>
-
-<section class="colo" id="about">
-  <p class="thesis rv">Start with the customer. Check the data. Earn the conviction. Then build something people can actually use.</p>
-  <aside class="roles" id="experience" aria-label="Current roles">
-    <h3 class="mono">Now</h3>
-    <ul>
-      <li><b>Director of Product</b><span>AI Foundry @ BYU</span></li>
-      <li><b>Portfolio Strategy Intern</b><span>Breckenridge Pharmaceutical</span></li>
-      <li><b>MBA, April 2027</b><span>BYU Marriott</span></li>
-    </ul>
-    <h3 class="mono">Before</h3>
-    <ul>
-      <li><b>Account Executive</b><span>Awardco</span></li>
-      <li><b>Founding SDR</b><span>Fiddle</span></li>
-    </ul>
-  </aside>
-</section>
 
 <!-- HIDDEN until first post exists (owner, 2026-11-06). To restore: delete this comment line and the closing one below.
 <section class="writing" id="writing">
@@ -326,14 +303,14 @@ END HIDDEN writing section -->
   <span><a href="mailto:brandonjeppson7@gmail.com">brandonjeppson7@gmail.com</a> · <a href="/book">Book a meeting</a></span>
 </footer>
 
-<div class="folio mono" id="folio" aria-hidden="true"><b id="fn">I</b> / VIII</div>
+<div class="folio mono" id="folio" aria-hidden="true"><b id="fn">I</b> / VII</div>
 
 <script>
 document.documentElement.classList.add('has-js');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rv=[...document.querySelectorAll('.rv')];
 let q=()=>{};
-if(reduce){rv.forEach(e=>e.classList.add('in'))}
+if(reduce){rv.forEach(e=>e.classList.add('in'));document.querySelectorAll('.bgv').forEach(v=>{v.removeAttribute('autoplay');v.pause()})}
 else{
   let left=rv.slice(),tick=false;
   const check=()=>{tick=false;const h=innerHeight*0.9;left=left.filter(e=>{if(e.closest('[hidden]'))return true;if(e.getBoundingClientRect().top<h){e.classList.add('in');return false}return true})};
