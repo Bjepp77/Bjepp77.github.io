@@ -38,7 +38,7 @@
   /* ---------- Elements the effects touch ---------- */
   const bar = document.querySelector('.sprog');           // progress hairline
   const hero = document.querySelector('.hero');           // hero exit
-  const colo = document.querySelector('.colo');           // sticky thesis stage
+  const colo = document.querySelector('.colo');           // sticky experience stage
   const spreads = [...document.querySelectorAll('.spread')]; // parallax + number drift
   const ease = t => Math.min(1, 1.001 - Math.pow(2, -10 * t)); // ease-out-expo for anchor jumps
 
@@ -52,8 +52,8 @@
     max = Math.max(1, root.scrollHeight - vh);
     heroH = hero.offsetHeight;
     const r = colo.getBoundingClientRect();
-    // Stage progress runs from "stage top at mid-screen" to "stage about to release".
-    stage = { top: r.top + y - vh * .5, len: Math.max(1, r.height - vh * .5) };
+    // Stage progress runs from "stage pinned at the top" to "stage about to release".
+    stage = { top: r.top + y, len: Math.max(1, r.height - vh) };
     hidden = rv.filter(e => !e.classList.contains('in'))
       .map(e => ({ e, top: e.closest('[hidden]') ? Infinity : e.getBoundingClientRect().top + y }));
     boxes = spreads.map(el => { const b = el.getBoundingClientRect(); return { el, top: b.top + y, h: b.height, p: null }; });
@@ -121,7 +121,7 @@
     const hp = clamp(y / heroH, 0, 1).toFixed(4);
     if (hp !== lastHero) { lastHero = hp; hero.style.setProperty('--hero', hp); }
 
-    // 3. Thesis stage: --progress 0..1 while the stage is held.
+    // 3. Experience stage: --progress 0..1 while the stage is held. CSS draws the path from it.
     colo.style.setProperty('--progress', clamp((y - stage.top) / stage.len, 0, 1).toFixed(4));
 
     // 4 and 5. Per spread: --p is -1 (spread below centre) to 1 (above centre).
