@@ -106,7 +106,25 @@ img{max-width:100%;display:block}
 .d .txt{grid-column:1/7;grid-row:2;margin-top:40px}
 .d .shot{grid-column:8/13;grid-row:2;aspect-ratio:3/2;margin-top:40px}
 /* experience: a horizontal path on wide screens, a vertical one on narrow (js/scroll.js drives --progress) */
-.colo{border-bottom:2px solid var(--ink)}
+/* seams: the hero's aurora mists down into the paper, and the paper falls to night (with a few stars) before the work; stops are eased (cosine) so the colour changes gently */
+.hero.vid{border-bottom:0}
+.colo{position:relative;z-index:1;border-bottom:0;margin-bottom:-2px;padding-top:175px;padding-bottom:396px;background:
+  radial-gradient(60% 250px at 24% calc(100% - 238px),rgba(141,184,234,.26),transparent 75%),
+  radial-gradient(45% 219px at 76% calc(100% - 206px),rgba(150,205,175,.20),transparent 75%),
+  linear-gradient(to bottom,var(--bone) 0,var(--bone) calc(100% - 538px),rgb(250,250,247) calc(100% - 508px),rgb(249,248,246) calc(100% - 478px),rgb(246,246,245) calc(100% - 448px),rgb(242,243,244) calc(100% - 418px),rgb(237,240,242) calc(100% - 389px),rgb(231,236,240) calc(100% - 359px),rgb(220,227,234) calc(100% - 329px),rgb(201,211,221) calc(100% - 299px),rgb(181,194,208) calc(100% - 269px),rgb(155,170,187) calc(100% - 239px),rgb(122,139,158) calc(100% - 209px),rgb(91,109,130) calc(100% - 179px),rgb(65,83,104) calc(100% - 149px),rgb(43,60,80) calc(100% - 120px),rgb(27,43,62) calc(100% - 90px),rgb(20,35,52) calc(100% - 60px),rgb(16,30,46) calc(100% - 30px),rgb(14,28,44) calc(100% - 0px))}
+.colo-in{position:relative;z-index:1}
+.colo::before,.colo::after{content:"";position:absolute;left:0;right:0;pointer-events:none}
+.colo::before{top:-190px;height:538px;background:
+  radial-gradient(52% 250px at 20% 190px,rgba(150,205,175,.28),transparent 78%),
+  radial-gradient(44% 231px at 74% 190px,rgba(176,166,232,.24),transparent 78%),
+  linear-gradient(to bottom,rgba(211,219,223,0.000) 0px,rgba(211,219,223,0.008) 11px,rgba(211,219,223,0.030) 21px,rgba(211,219,223,0.067) 32px,rgba(211,219,223,0.117) 42px,rgba(211,219,223,0.179) 53px,rgba(211,219,223,0.250) 63px,rgba(211,219,223,0.329) 74px,rgba(211,219,223,0.413) 84px,rgba(211,219,223,0.500) 95px,rgba(211,219,223,0.587) 106px,rgba(211,219,223,0.671) 116px,rgba(211,219,223,0.750) 127px,rgba(211,219,223,0.821) 137px,rgba(211,219,223,0.883) 148px,rgba(211,219,223,0.933) 158px,rgba(211,219,223,0.970) 169px,rgba(211,219,223,0.992) 179px,rgba(211,219,223,1.000) 190px,rgba(211,219,223,0.997) 209px,rgba(213,220,224,0.990) 229px,rgba(215,222,225,0.978) 248px,rgba(218,224,227,0.961) 267px,rgba(221,227,229,0.940) 287px,rgba(225,230,231,0.917) 306px,rgba(230,234,234,0.890) 325px,rgba(235,237,237,0.862) 345px,rgba(238,240,239,0.773) 364px,rgba(240,242,240,0.639) 383px,rgba(243,243,242,0.508) 403px,rgba(245,245,243,0.386) 422px,rgba(246,246,244,0.276) 441px,rgba(248,248,245,0.181) 461px,rgba(249,249,246,0.104) 480px,rgba(250,249,247,0.047) 499px,rgba(251,250,247,0.012) 519px,rgba(251,250,247,0.000) 538px)}
+.colo::after{bottom:0;height:350px;opacity:.9;background:
+  radial-gradient(1.2px 1.2px at 8% 78%,#fff,transparent),radial-gradient(1px 1px at 17% 64%,#fff,transparent),
+  radial-gradient(1.4px 1.4px at 29% 86%,#fff,transparent),radial-gradient(1px 1px at 41% 71%,#fff,transparent),
+  radial-gradient(1.2px 1.2px at 53% 90%,#fff,transparent),radial-gradient(1px 1px at 61% 68%,#fff,transparent),
+  radial-gradient(1.4px 1.4px at 72% 82%,#fff,transparent),radial-gradient(1px 1px at 84% 74%,#fff,transparent),
+  radial-gradient(1.2px 1.2px at 93% 88%,#fff,transparent);
+  -webkit-mask-image:linear-gradient(to bottom,transparent 45%,#000 85%);mask-image:linear-gradient(to bottom,transparent 45%,#000 85%)}
 .colo-in{padding:48px var(--gut) 56px}
 .path-h{margin:0 0 8px;color:var(--mute);font-weight:500}
 .path{--ly:92px;position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:28px}
