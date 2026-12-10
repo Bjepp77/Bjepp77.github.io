@@ -38,7 +38,7 @@
   /* ---------- Elements the effects touch ---------- */
   const bar = document.querySelector('.sprog');           // progress hairline
   const hero = document.querySelector('.hero');           // hero exit
-  const colo = document.querySelector('.colo');           // sticky experience stage
+  const colo = document.querySelector('.colo');           // experience path (scrubbed in place, no pin)
   const spreads = [...document.querySelectorAll('.spread')]; // parallax + number drift
   const ease = t => Math.min(1, 1.001 - Math.pow(2, -10 * t)); // ease-out-expo for anchor jumps
 
@@ -52,8 +52,8 @@
     max = Math.max(1, root.scrollHeight - vh);
     heroH = hero.offsetHeight;
     const r = colo.getBoundingClientRect();
-    // Stage progress runs from "stage pinned at the top" to "stage about to release".
-    stage = { top: r.top + y, len: Math.max(1, r.height - vh) };
+    // Path progress runs from "section top at 85% of the viewport" to "section top at 15%": no pin, no runway.
+    stage = { top: r.top + y - vh * 0.85, len: vh * 0.7 };
     hidden = rv.filter(e => !e.classList.contains('in'))
       .map(e => ({ e, top: e.closest('[hidden]') ? Infinity : e.getBoundingClientRect().top + y }));
     boxes = spreads.map(el => { const b = el.getBoundingClientRect(); return { el, top: b.top + y, h: b.height, p: null }; });

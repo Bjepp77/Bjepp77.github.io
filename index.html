@@ -107,9 +107,9 @@ img{max-width:100%;display:block}
 .d .shot{grid-column:8/13;grid-row:2;aspect-ratio:3/2;margin-top:40px}
 /* experience: a horizontal path on wide screens, a vertical one on narrow (js/scroll.js drives --progress) */
 .colo{border-bottom:2px solid var(--ink)}
-.colo-in{padding:72px var(--gut)}
-.path-h{margin:0 0 56px;color:var(--mute);font-weight:500}
-.path{--ly:100px;position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:28px}
+.colo-in{padding:48px var(--gut) 56px}
+.path-h{margin:0 0 8px;color:var(--mute);font-weight:500}
+.path{--ly:92px;position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:28px}
 .path::before,.path::after{content:"";position:absolute;left:7px;top:calc(var(--ly) - 1px);height:2px;width:calc((100% + 28px) * 6 / 7);background:var(--rule);transform-origin:0 50%}
 .path::after{background:var(--ink);transform:scaleX(var(--line,1))}
 .path li{position:relative;z-index:1;padding-top:calc(var(--ly) + 30px)}
@@ -148,10 +148,8 @@ html:not(.has-js) .sprog{display:none}
   .fx .spread .num{translate:0 calc(var(--p,0) * -48px)}
   .fx .spread.act .shot:not(.split) img,.fx .spread.act .num{will-change:translate}
 }
-/* the experience stage scrubs on wide screens only: the line draws to each stop, then the stop rises in */
+/* the experience path scrubs on wide screens only, in normal flow (no pin): the line draws to each stop as the section scrolls up, then the stop rises in */
 @media (prefers-reduced-motion:no-preference) and (min-width:901px){
-  .fx .colo{height:420vh}
-  .fx .colo-in{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:40px;padding-bottom:40px}
   /* --u runs .55 to 7.95: the first stop is in place when the stage pins, stop i arrives at u = i, the bubble at u = 6.6 */
   .fx .path{--u:calc(var(--progress,0) * 7.4 + .55);--line:clamp(0, var(--u) / 6, 1)}
   .fx .path li{--d:clamp(0, (var(--u) - var(--i)) * 4, 1);--t:clamp(0, (var(--u) - var(--i) - .15) * 2.5, 1)}
