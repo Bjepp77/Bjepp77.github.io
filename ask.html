@@ -143,9 +143,11 @@ h1 em{display:inline-block;margin-top:.14em;font-style:italic;font-weight:600;ba
 </footer>
 
 <script>
-const API=(location.hostname.endsWith('github.io')?'https://bjepp77.vercel.app':'')+'/api/ask';
+// Same-origin where the API is served with the page (Vercel, Colossus, localhost); otherwise the Colossus API host.
+const API=(/(^|\.)(vercel\.app|olympus-ai\.cloud)$/.test(location.hostname)||location.hostname==='localhost'?'':'https://bjepp77-github-io-sandbox-brandonjeppson7-2fdb7082d074398e.olympus-ai.cloud')+'/api/ask';
 const thread=document.getElementById('thread'),form=document.getElementById('composer'),q=document.getElementById('q');
 const history=[];
+const FALLBACK='Jep.AI is resting right now. Email me at <a href="mailto:brandonjeppson7@gmail.com">brandonjeppson7@gmail.com</a> and I\'ll answer you myself.';
 const LOADERS=["cooking","checking the tape","reading my own posts","consulting the fact base","stacking lines"];
 const menu=document.querySelector('.mobile-menu'),panel=document.querySelector('.mobile-panel');
 menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-expanded',String(!open));panel.classList.toggle('open',!open)});
@@ -168,7 +170,7 @@ form.addEventListener('submit',async e=>{
   let raw='',started=false;
   try{
     const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,history})});
-    if(!r.ok){const data=await r.json().catch(()=>({}));bubble.classList.add('error');bubble.innerHTML='<img class="jep-ava" src="avatar.jpg" alt="Brandon"><div class="jep-body"><span class="who">Jep.AI</span>'+esc(data.message||("Something broke on my end ("+r.status+"). Try again, or just book the meeting - I answer faster in person."));return}
+    if(!r.ok){const data=await r.json().catch(()=>({}));bubble.classList.add('error');bubble.innerHTML='<img class="jep-ava" src="avatar.jpg" alt="Brandon"><div class="jep-body"><span class="who">Jep.AI</span>'+(r.status===429&&data.message?esc(data.message):FALLBACK);return}
     const reader=r.body.getReader(),dec=new TextDecoder();
     for(;;){
       const {done,value}=await reader.read();if(done)break;
@@ -184,7 +186,7 @@ form.addEventListener('submit',async e=>{
     bubble.innerHTML='<img class="jep-ava" src="avatar.jpg" alt="Brandon"><div class="jep-body"><span class="who">Jep.AI</span>'+fmt(answer)+'</div>';
     if(sources.length){const sp=document.createElement('span');sp.className='srcs';sp.innerHTML='from real posts: '+sources.map((u,i)=>'<a href="'+u+'" target="_blank" rel="noopener">↗ '+(i+1)+'</a>').join('');bubble.appendChild(sp)}
     history.push({q:question,a:answer});if(history.length>6)history.shift();
-  }catch(err){bubble.classList.add('error');bubble.innerHTML='<img class="jep-ava" src="avatar.jpg" alt="Brandon"><div class="jep-body"><span class="who">Jep.AI</span>Could not reach the mothership. Check your connection and try again.'}
+  }catch(err){bubble.classList.add('error');bubble.innerHTML='<img class="jep-ava" src="avatar.jpg" alt="Brandon"><div class="jep-body"><span class="who">Jep.AI</span>'+FALLBACK}
 });
 </script>
 </body></html>

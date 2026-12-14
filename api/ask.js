@@ -1,12 +1,16 @@
 // Jep.AI - Brandon's AI double. Zero external dependencies (Node 18+ fetch).
 // Retrieval over his real corpus (resume fact base + LinkedIn archive) + Claude.
 // Env: ANTHROPIC_API_KEY (required), ANTHROPIC_MODEL (optional override).
+// Any failure (no key, API error, network) answers with a friendly `message` the page shows as-is.
 
 const CORE = require('./lib/jep-core');
 const POSTS = require('./lib/jep-posts');
 const SYSTEM = require('./lib/jep-system');
+const { applyCors } = require('./lib/cors');
 
 const MODEL = process.env.ANTHROPIC_MODEL || 'claude-haiku-4-5-20251001';
+const MAX_TOKENS = 400;  // short replies; the system prompt also asks for <=150 words
+const FALLBACK = "Jep.AI is resting right now. Email me at brandonjeppson7@gmail.com and I'll answer you myself.";
 const MAX_Q = 500;
 const MAX_HISTORY = 6;
 
@@ -75,26 +79,15 @@ function rateOk(ip) {
   return true;
 }
 
-function cors(origin) {
-  const allowed = ['https://bjepp77.github.io', 'https://bjepp77.vercel.app'];
-  return allowed.includes(origin) ? origin : null;
-}
-
 module.exports = async (req, res) => {
-  const origin = cors(req.headers.origin || '');
-  if (origin) {
-    res.setHeader('Access-Control-Allow-Origin', origin);
-    res.setHeader('Vary', 'Origin');
-    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-  }
+  applyCors(req, res, { methods: 'POST, OPTIONS', headers: 'Content-Type' });
   if (req.method === 'OPTIONS') { res.statusCode = 204; return res.end(); }
   if (req.method !== 'POST') return res.status(405).json({ error: 'post_only' });
 
   const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
   if (!rateOk(ip)) return res.status(429).json({ error: 'slow_down', message: "Easy there. Even I only post once a day. Try again in a minute." });
 
-  if (!process.env.ANTHROPIC_API_KEY) return res.status(500).json({ error: 'not_configured' });
+  if (!process.env.ANTHROPIC_API_KEY) return res.status(500).json({ error: 'not_configured', message: FALLBACK });
 
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch { body = null; } }
@@ -134,7 +127,7 @@ module.exports = async (req, res) => {
       },
       body: JSON.stringify({
         model: MODEL,
-        max_tokens: 450,
+        max_tokens: MAX_TOKENS,
         stream: true,
         system: SYSTEM + '\n\n# KNOWLEDGE BASE (authoritative - never contradict it)\n' + CORE,
         messages,
@@ -142,8 +135,8 @@ module.exports = async (req, res) => {
     });
     if (!r.ok) {
       clearTimeout(timer);
-      const detail = (await r.text()).slice(0, 300);
-      return res.status(502).json({ error: 'upstream', status: r.status, detail });
+      console.error('ask upstream', r.status, (await r.text()).slice(0, 300));
+      return res.status(502).json({ error: 'upstream', status: r.status, message: FALLBACK });
     }
     // stream tokens as they arrive; sources ride in a trailer line
     res.statusCode = 200;
@@ -177,9 +170,13 @@ module.exports = async (req, res) => {
     res.write('\n\n@@JEPMETA@@' + JSON.stringify({ sources: found.map(p => p.url).filter(Boolean), ms: { total: Date.now() - t0 } }));
     return res.end();
   } catch (e) {
-    return res.status(502).json({ error: 'upstream_failed', detail: String(e && e.message || e).slice(0, 200) });
+    console.error('ask upstream_failed', String(e && e.message || e).slice(0, 200));
+    if (res.headersSent) return res.end('\n\n' + FALLBACK);  // stream already started: finish it with the note
+    return res.status(502).json({ error: 'upstream_failed', message: FALLBACK });
   }
 };
 
 // exposed for local testing
 module.exports.retrieve = retrieve;
+module.exports.FALLBACK = FALLBACK;
+module.exports.MAX_TOKENS = MAX_TOKENS;
