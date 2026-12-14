@@ -105,6 +105,9 @@ img,video{max-width:100%;display:block}
 .stack dd p{margin:0;font-size:16px;line-height:1.4}
 .stack dd p b{display:block;font-size:18px;font-weight:600}
 .stack dd p span{color:var(--mute)}
+.stack .tried{padding:14px 0}
+.stack .tried dd p{font-size:14px}
+.stack .tried dd p b{font-size:15px}
 
 /* champion */
 .champ>header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end}
