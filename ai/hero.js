@@ -5,19 +5,24 @@
   var root = document.documentElement;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   root.classList.add('hero-scroll');
-  var STEP = 0.8; // viewport heights of scroll per step: 4 lines, then buttons
-  var hero, frames, jump, cur = -1, ticking = false;
+  var STEP = 1.4; // viewport heights of scroll per step (4 lines, then buttons); section = 100 + 5*STEP*100 = 800vh
+  var EDGE = 0.2; // crossfade width centred on each step boundary; the rest of a step is a full-opacity hold
+  var hero, frames, jump, ticking = false;
+  function ramp(t) { return Math.max(0, Math.min(1, t)); }
   function update() {
     ticking = false;
-    var d = -hero.getBoundingClientRect().top;
-    var i = Math.max(0, Math.min(4, Math.floor(d / (innerHeight * STEP))));
-    if (i === cur) return;
-    cur = i;
+    var d = -hero.getBoundingClientRect().top / (innerHeight * STEP);
+    d = Math.max(0, Math.min(5, d));
     for (var k = 0; k < frames.length; k++) {
-      frames[k].classList.toggle('on', k === Math.min(i, 3));
-      frames[k].classList.toggle('past', k < Math.min(i, 3));
+      // in = 0..1 across boundary k, out = 0..1 across boundary k+1; out = 1 - in of the next line,
+      // so the two never sit above 0.5 together
+      var inn = k === 0 ? 1 : ramp((d - k) / EDGE + 0.5);
+      var out = k === 3 ? 0 : ramp((d - k - 1) / EDGE + 0.5) * 0.9999; // 0.9999 breaks the exact 0.5/0.5 tie
+      var y = 14 * (1 - inn) - 14 * out;
+      frames[k].style.opacity = inn * (1 - out);
+      frames[k].style.transform = y ? 'translateY(' + y + 'px)' : '';
     }
-    jump.classList.toggle('on', i >= 4);
+    jump.classList.toggle('on', d >= 4);
   }
   function req() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
   document.addEventListener('DOMContentLoaded', function () {

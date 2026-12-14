@@ -24,8 +24,8 @@ img,video{max-width:100%;display:block}
 .hero .pin{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:min(86svh,820px);padding:clamp(56px,8vw,112px) var(--gut) clamp(48px,6vw,88px)}
 .hero .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .hero .pin::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(14,28,44,.82) 0,rgba(14,28,44,.45) 55%,rgba(14,28,44,.3) 100%);z-index:-1}
-.hero h1{margin:0;font:900 clamp(56px,9vw,150px)/.9 Fraunces,serif;font-variation-settings:"opsz" 144;letter-spacing:-.045em}
-.hero .line{margin:22px 0 0;max-width:24ch;font:600 clamp(26px,3.6vw,56px)/1.1 Fraunces,serif;font-variation-settings:"opsz" 144;letter-spacing:-.01em;word-spacing:.05em;text-wrap:balance}
+.hero h1{margin:0;font:900 clamp(84px,13.5vw,225px)/.9 Fraunces,serif;font-variation-settings:"opsz" 144;letter-spacing:-.045em}
+.hero .line{margin:22px 0 0;max-width:24ch;font:600 clamp(39px,5.4vw,84px)/1.1 Fraunces,serif;font-variation-settings:"opsz" 144;letter-spacing:-.01em;word-spacing:.05em;text-wrap:balance}
 .hero .line:nth-of-type(2){max-width:26ch}
 .hero .line:nth-of-type(3){max-width:28ch}
 .jump{display:flex;flex-wrap:wrap;gap:12px 14px;margin-top:36px}
@@ -169,11 +169,9 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;p
 
 /* Scroll-told hero: JS adds .hero-scroll on <html> only when motion is allowed.
    The pin is sticky inside a tall section; scroll position picks the frame. */
-.hero-scroll .hero{height:500vh}
+.hero-scroll .hero{height:800vh}
 .hero-scroll .hero .pin{position:sticky;top:0;height:100vh;height:100svh;min-height:0;overflow:hidden;justify-content:center}
 .hero-scroll .frames{display:grid}
-.hero-scroll .frames .fr{grid-area:1/1;align-self:center;margin:0;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .6s ease,transform .6s ease}
-.hero-scroll .frames .fr.on{opacity:1;transform:none}
-.hero-scroll .frames .fr.past{transform:translateY(-14px)}
+.hero-scroll .frames .fr{grid-area:1/1;align-self:center;margin:0;opacity:0;pointer-events:none;will-change:opacity,transform}
 .hero-scroll .jump{visibility:hidden;opacity:0;transform:translateY(16px) scale(.97);transition:opacity .5s ease,transform .5s cubic-bezier(.34,1.4,.64,1),visibility 0s .5s}
 .hero-scroll .jump.on{visibility:visible;opacity:1;transform:none;transition:opacity .5s ease,transform .5s cubic-bezier(.34,1.4,.64,1),visibility 0s}
