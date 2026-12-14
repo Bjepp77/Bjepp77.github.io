@@ -150,9 +150,9 @@
       <header><h3 id="c-n8n">n8n: from a form to a finished workflow</h3></header>
       <dl>
         <dt>Problem</dt><dd>Form answers usually sit in an inbox until someone reads them, decides, and writes back.</dd>
-        <dt>Workflow</dt><dd>A new form response is sorted, Claude reads it and gives a verdict, the flow checks for a tie, and the right email goes out on its own. I also run n8n self-hosted in Docker.</dd>
-        <dt>Tools</dt><dd>n8n (cloud and self-hosted in Docker), Claude</dd>
-        <dt>Business value</dt><dd>The read, decide and reply loop runs with no one in it. Self-hosting keeps the data on our own machine.</dd>
+        <dt>Workflow</dt><dd>A new form response is sorted, Claude reads it and gives a verdict, the flow checks for a tie, and the right email goes out on its own. I also built a self-hosted version in Docker (imported, not yet run live).</dd>
+        <dt>Tools</dt><dd>n8n, Claude</dd>
+        <dt>Business value</dt><dd>The read, decide and reply loop runs with no one in it.</dd>
         <dt>Proof</dt><dd>The workflow canvas.</dd>
       </dl>
       <div class="proof">
@@ -249,7 +249,7 @@
       <p><b>Claude models</b><span>Opus for leads and reviews, Sonnet for coding, Haiku for quick checks</span></p>
       <p><b>Claude API</b><span>Powers the Ask chat on my site and a prospecting-call assistant</span></p>
       <p><b>OpenAI Codex CLI</b><span>A second coding engine for builds and audits</span></p>
-      <p><b>Custom MCP servers</b><span>Give Claude tools: a dynasty trade analyzer and a Google-connected gateway for the AI Foundry</span></p>
+      <p><b>MCP servers I built</b><span>I built two: a TypeScript SDK gateway and a stdio server</span></p>
       <p><b>Python and TypeScript</b><span>My two main build languages</span></p>
     </dd></div>
     <div><dt class="mono">Prompting and skills</dt><dd>
@@ -257,7 +257,7 @@
       <p><b>Parallel review</b><span>Several subagents review or research on their own, then one decides</span></p>
       <p><b>Evidence rules</b><span>The committee skill requires a quote, source or calculation for each claim</span></p>
       <p><b>Model as judge</b><span>One model grades another&rsquo;s work, then I check how often Claude, Codex and GPT agree</span></p>
-      <p><b>Headless Claude</b><span>Scripts call Claude with one prompt and get back a verdict to act on</span></p>
+      <p><b>Claude Code headless</b><span>Scripts call Claude with one prompt and get back a verdict to act on</span></p>
       <p><b>Custom instructions</b><span>Standing rules for how Claude and ChatGPT should answer me</span></p>
     </dd></div>
     <div><dt class="mono">Automation</dt><dd>
@@ -282,11 +282,12 @@
       <p><b>Supabase</b><span>Sign-in and database for the AI Foundry site</span></p>
       <p><b>Next.js</b><span>The framework behind the AI Foundry site</span></p>
       <p><b>Fly.io and Docker</b><span>Host the Foundry MCP gateway</span></p>
+      <p><b>Three.js</b><span>3D scenes and a WebGL hero on my sites</span></p>
+      <p><b>Lenis</b><span>Smooth scrolling on my sites</span></p>
     </dd></div>
     <div><dt class="mono">Images and video</dt><dd>
       <p><b>Midjourney</b><span>Banner images for Ends of the Earth, plus prompt lists for a map and a game</span></p>
       <p><b>Codex image generation</b><span>Souvenir art for Ends of the Earth, made by an overnight job</span></p>
-      <p><b>Three.js</b><span>3D scenes and a WebGL hero on my sites</span></p>
     </dd></div>
     <div class="tried"><dt class="mono">Tried</dt><dd>
       <p><b>Higgsfield</b><span>Tried for AI video. I have no finished piece to show yet</span></p>
