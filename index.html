@@ -138,6 +138,22 @@ img{max-width:100%;display:block}
 .path .sub{display:block;margin-top:10px;color:var(--mute);font-size:clamp(15px,1.15vw,17px);line-height:1.4;text-wrap:pretty}
 .here{position:absolute;left:-13px;top:0;background:var(--hi);color:var(--hi-fg);padding:8px 12px;white-space:nowrap;border:2px solid var(--ink)}
 .here::after{content:"";position:absolute;left:15px;top:100%;width:10px;height:10px;background:var(--hi);border:2px solid var(--ink);border-width:0 2px 2px 0;transform:translateY(-5px) rotate(45deg)}
+/* intro card: sits on the night the band fades into, before the dark work spreads (no borders, so no visible seam) */
+.intro{position:relative;display:grid;grid-template-columns:minmax(0,68ch) minmax(220px,340px);justify-content:space-between;align-items:center;gap:40px clamp(32px,6vw,96px);padding:24px var(--gut) 72px;background:var(--deep);color:var(--bone);--mute:var(--bone-mute);--link:var(--glow)}
+.intro h2{margin:0;font:800 clamp(44px,6.2vw,96px)/.95 Fraunces,serif;font-variation-settings:"opsz" 144;letter-spacing:-.035em;text-wrap:balance}
+.intro h2 span{color:var(--glow)}
+.intro .lead{margin:26px 0 0;font-size:clamp(20px,1.75vw,26px);line-height:1.4;text-wrap:pretty}
+.intro .more{margin:18px 0 0;color:var(--bone-mute);font-size:clamp(17px,1.3vw,19px);text-wrap:pretty}
+.intro .creds{margin:24px 0 0;color:#96CDAF;font:500 14px/1.7 "IBM Plex Mono",monospace;letter-spacing:.02em}
+.intro .creds span{white-space:nowrap}
+.intro .motto{margin:26px 0 0;color:#F2C26B;font:italic 500 clamp(26px,2.6vw,38px)/1.15 Fraunces,serif;font-variation-settings:"opsz" 144,"SOFT" 100;letter-spacing:-.01em}
+.intro-pic{margin:0;justify-self:end;width:100%}
+.intro-pic .pola{display:block;padding:12px 12px 46px;background:#F4F1EA;box-shadow:0 18px 40px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.3);transform:rotate(3deg)}
+.intro-pic img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+@media (prefers-reduced-motion:no-preference){
+  .intro-pic .pola{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .intro-pic:hover .pola{transform:rotate(1deg) translateY(-4px)}
+}
 .ping{position:absolute;left:0;top:calc(var(--ly) - 8px);width:16px;height:16px;pointer-events:none}
 @media (prefers-reduced-motion:no-preference){
   .ping::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--ink);animation:ping 2.4s cubic-bezier(.2,.7,.2,1) infinite}
@@ -204,6 +220,8 @@ html:not(.has-js) .sprog{display:none}
   .a .shot,.b .shot,.c .shot,.d .shot{aspect-ratio:16/10}
   .shot.split{grid-template-columns:1fr;aspect-ratio:auto}.shot.split img{height:auto}.shot.split img:first-child{border-right:0;border-bottom:2px solid var(--bone)}
   .colo-in{padding:48px var(--gut)}
+  .intro{grid-template-columns:1fr;padding:16px var(--gut) 56px}
+  .intro-pic{justify-self:center;max-width:280px}
   .path-h{margin-bottom:28px}
   .path{display:block;padding-left:30px}
   .path::before{left:6px;top:8px;width:2px;height:calc(100% - 60px)}
@@ -265,6 +283,18 @@ html:not(.has-js) .sprog{display:none}
     <li class="now last" style="--i:6"><span class="when mono">2026</span><b>Director of Product</b><span class="sub">AI Foundry @ BYU</span><span class="ping" aria-hidden="true"></span><span class="here mono">You are here</span></li>
   </ol>
  </div>
+</section>
+
+<section class="intro" id="intro" aria-labelledby="intro-h">
+  <div class="intro-txt rv">
+    <h2 id="intro-h">Hi, I&rsquo;m <span>Brandon.</span></h2>
+    <p class="lead">I&rsquo;m a builder who came up through sales. I&rsquo;m finishing my MBA at BYU Marriott, where I&rsquo;m Director of Product at the AI Foundry, and I spend my spare hours building AI tools.</p>
+    <p class="more">Before business school I was the founding SDR at Fiddle, then spent three years at Awardco, first as an enterprise BDR and then as an account executive. Today I also lead AI work at Cougar Strategy Group.</p>
+    <p class="creds"><span>Awardco, 2022&ndash;2025&nbsp;·</span> <span>BYU Marriott MBA &rsquo;27&nbsp;·</span> <span>Director of Product, AI Foundry @ BYU</span></p>
+    <!-- placeholder motto: Brandon to supply -->
+    <p class="motto">Motto goes here.</p>
+  </div>
+  <figure class="intro-pic rv"><span class="pola"><img src="brandon.jpg" alt="Brandon Jeppson" width="800" height="800" loading="lazy"></span></figure>
 </section>
 
 <main id="work">
