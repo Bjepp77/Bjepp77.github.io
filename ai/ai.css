@@ -155,7 +155,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;p
   .snap{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;align-items:flex-start;gap:12px;padding-bottom:10px;-webkit-overflow-scrolling:touch}
   .snap .row{display:contents}
   .snap>figure,.snap .row>figure{flex:0 0 82%;scroll-snap-align:start}
-  .snap .row.phones>img{flex:0 0 52%;width:52%;height:auto;aspect-ratio:375/600;object-fit:cover;object-position:top;scroll-snap-align:start;border:2px solid var(--ink)}
+  .snap .row.phones>img{flex:0 0 auto;width:auto;height:460px;max-width:none;aspect-ratio:auto;object-fit:contain;scroll-snap-align:start;border:2px solid var(--ink)}
   .styles .snap{display:flex}
   .styles .snap>figure{flex:0 0 66%}
   .styles{display:grid;grid-template-columns:1fr}
