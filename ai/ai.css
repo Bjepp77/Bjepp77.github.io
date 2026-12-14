@@ -72,7 +72,7 @@ img,video{max-width:100%;display:block}
 .proof img,.proof video{width:100%;height:auto;border:2px solid var(--ink);background:#fff}
 .proof figcaption{margin-top:8px;color:var(--mute);font-size:14px;line-height:1.4}
 .row{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:12px}
-.row img{aspect-ratio:var(--ar,auto);object-fit:cover;object-position:top}
+.row img{object-fit:cover;object-position:top}
 .row.phones{--n:4}
 .note{margin:0;color:var(--mute);font-size:14px;line-height:1.45}
 
@@ -157,11 +157,10 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;p
   .snap{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;align-items:flex-start;gap:12px;padding-bottom:10px;-webkit-overflow-scrolling:touch}
   .snap .row{display:contents}
   .snap>figure,.snap .row>figure{flex:0 0 82%;scroll-snap-align:start}
-  .snap .row.phones>img{flex:0 0 auto;width:auto;height:460px;max-width:none;aspect-ratio:auto;object-fit:contain;scroll-snap-align:start;border:2px solid var(--ink)}
+  .snap .row.phones>img{flex:0 0 auto;width:auto;height:460px;max-width:none;object-fit:contain;scroll-snap-align:start;border:2px solid var(--ink)}
   .styles .snap{display:flex}
   .styles .snap>figure{flex:0 0 66%}
   .styles{display:grid;grid-template-columns:1fr}
-  .snap .row img{aspect-ratio:auto}
   .row.phones{--n:2}
   .styles>figure:first-child{grid-row:auto;grid-column:auto}
   .lifts{grid-template-columns:1fr}
