@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI portfolio · Brandon Jeppson</title>
+<meta name="description" content="Brandon Jeppson's AI portfolio: the AI workflows he has built, how he builds them, and the tools he uses.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bjepp77.github.io/ai/">
+<meta property="og:title" content="AI portfolio · Brandon Jeppson">
+<meta property="og:description" content="I help creatives integrate AI into their workflows without giving up creative integrity.">
+<meta property="og:image" content="https://bjepp77.github.io/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ai.css">
+</head>
+<body>
+<a class="skip" href="#workflows">Skip to the workflows</a>
+<header class="mast">
+  <a class="mark" href="/">Brandon Jeppson.</a>
+  <nav aria-label="Primary"><a href="/#work">Work</a><a class="keep" href="/ai/" aria-current="page">AI Portfolio</a><a href="/ask">Ask</a><a class="keep" href="/book">Book a meeting</a></nav>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="hero-h">
+  <video class="bgv" autoplay muted loop playsinline preload="auto" poster="/img/hero/poster.jpg" aria-hidden="true"><source src="/img/hero/hero-720.mp4" type="video/mp4" media="(max-width: 760px)"><source src="/img/hero/hero-1280.mp4" type="video/mp4"></video>
+  <h1 id="hero-h">AI portfolio.</h1>
+  <p class="lede">I help creatives integrate AI into their workflows without giving up creative integrity.</p>
+  <p class="why">Creative integrity isn&rsquo;t only for creatives. Anyone building out an idea needs the creative process to truly own it.</p>
+  <p class="team">On your team, I&rsquo;d be a bloodhound for pain: I track down the pain points and friction, then turn them into AI workflows.</p>
+  <div class="jump">
+    <a class="pill solid" href="#workflows">See the workflows <span aria-hidden="true">↓</span></a>
+    <a class="pill" href="#video">Watch the AI video</a>
+    <a class="pill" href="#tools">Tool stack</a>
+  </div>
+</section>
+
+<section class="sec" id="workflows" aria-labelledby="wf-h">
+  <header>
+    <h2 id="wf-h">Workflows I have built</h2>
+    <p>Each one answers the same five questions: the problem, the workflow, the tools, the business value, and the proof.</p>
+  </header>
+  <div class="cards">
+
+    <article class="card" id="committee" aria-labelledby="c-committee">
+      <header><h3 id="c-committee">The committee skill</h3><p class="sub">A pillar skill I reach for before anything important goes out: AI review that has to show its work.</p></header>
+      <dl>
+        <dt>Problem</dt><dd>Ask one AI to check a document and it will often agree with a wrong claim, confidently. One bad number in a campaign, pricing or positioning doc can reach a customer.</dd>
+        <dt>Workflow</dt><dd><ol><li>I hand the skill the draft: a campaign brief, a pricing page, a positioning doc.</li><li>Several reviewers read it blind and in parallel, so none can copy another.</li><li>Every finding must carry proof: a quote, a source or a calculation. No proof, and the finding is dropped.</li><li>One decider weighs only the proven findings and rules on each.</li><li>I get back a short list of what to fix, with the evidence attached.</li></ol></dd>
+        <dt>Tools</dt><dd>Claude Skills, Claude Code</dd>
+        <dt>Business value</dt><dd>Catches wrong claims before a campaign, pricing or positioning doc goes to a customer, and the evidence makes each fix quick to check.</dd>
+        <dt>Proof</dt><dd>How the skill runs, step by step.</dd>
+      </dl>
+      <div class="proof">
+        <ol class="flow" aria-label="How the committee skill runs">
+          <li><b>Draft in</b><span>Campaign, pricing or positioning doc</span></li>
+          <li><b>Blind reviewers, in parallel</b><span>Each reads alone and lists findings</span></li>
+          <li class="gate"><b>Evidence gate</b><span>Quote, source or calculation, or the finding is dropped</span></li>
+          <li><b>One decider</b><span>Rules on the proven findings only</span></li>
+          <li class="out"><b>Fix list out</b><span>What to change, with the proof for each</span></li>
+        </ol>
+      </div>
+    </article>
+
+    <article class="card" id="slm" aria-labelledby="c-slm">
+      <header><h3 id="c-slm">Fine-tuning my own small language model</h3><p class="sub">A model small enough to run on a laptop, trained to sort customer messages by what the customer wants.</p></header>
+      <dl>
+        <dt>Problem</dt><dd>Sorting incoming messages by intent is slow by hand. Sending every message to a large cloud model costs money and sends customer data off-site.</dd>
+        <dt>Workflow</dt><dd><ol><li>Start with labeled data: Banking Intents 10, 1,554 training messages.</li><li>Fine-tune Qwen3 0.6B on it in Unsloth Studio.</li><li>Export the model as GGUF and serve it on my own machine in LM Studio.</li><li>Score it on 388 messages it never saw in training.</li><li>Read the results intent by intent to see where it is strong and where it needs more data.</li></ol></dd>
+        <dt>Tools</dt><dd>Unsloth Studio, LM Studio, GGUF, Qwen3 0.6B</dd>
+        <dt>Business value</dt><dd><span class="stat">87.63% accurate (340 of 388).</span> Best intent: cash_withdrawal_charge at 97.67%. Weakest: card_not_working at 63.33%. A cheap, private classifier that runs locally. In marketing it could route leads by buying stage or tag reviews by complaint topic.</dd>
+        <dt>Proof</dt><dd>Screenshots of training, serving and the scored test.</dd>
+      </dl>
+      <div class="proof">
+        <figure><img src="img/slm-train.jpg" width="1280" height="713" alt="Unsloth Studio training screen for the Qwen3 0.6B banking intents fine-tune, with training loss charts" loading="lazy"><figcaption>Training in Unsloth Studio.</figcaption></figure>
+        <div class="row">
+          <figure><img src="img/slm-serve.jpg" width="1200" height="760" alt="LM Studio local server running the fine-tuned qwen3 0.6b banking10 intents model" loading="lazy"><figcaption>Served locally in LM Studio.</figcaption></figure>
+          <figure><img src="img/slm-score.jpg" width="591" height="304" alt="Terminal output: model qwen3-0.6b-banking10-intents, Correct 340/388, Accuracy 87.63%" loading="lazy"><figcaption>The held-out test: 340 of 388 correct.</figcaption></figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" id="returnrun" aria-labelledby="c-rr">
+      <header><h3 id="c-rr">An end-to-end proof of concept using AI for go-to-market strategy</h3><p class="sub">ReturnRun, a drop point for returns in apartment lobbies, taken from research to a launch kit.</p></header>
+      <dl>
+        <dt>Problem</dt><dd>A new product needs a target customer, a market size, a position and launch materials before anyone will fund it.</dd>
+        <dt>Workflow</dt><dd><ol><li>Generate 75 synthetic renters and group them into 4 segments with semantic clustering.</li><li>Pick the target: Packed-Calendar Pros in Class A buildings.</li><li>Size the market and write the position.</li><li>Build the launch kit: a Gamma pitch deck and landing page, an AI product image and a Uizard app mockup.</li></ol></dd>
+        <dt>Tools</dt><dd>Synthetic personas, semantic clustering, Gamma, AI image generation, Uizard</dd>
+        <dt>Business value</dt><dd>TAM $214M to $340M. SAM $118M to $221M. Year 3 SOM $1.0M to $3.0M ARR. Positioning: &ldquo;Drop it in the lobby. Consider it returned.&rdquo;</dd>
+        <dt>Proof</dt><dd><a href="media/returnrun-stp-report.pdf">Read the STP report (PDF) ↗</a></dd>
+      </dl>
+      <div class="proof">
+        <figure><img src="img/rr-product-image.jpg" width="1376" height="768" alt="AI-generated product image: a woman drops a package into a teal ReturnRun bin in an apartment lobby" loading="lazy"><figcaption>AI product image.</figcaption></figure>
+        <div class="row">
+          <figure><img src="img/rr-deck-product.jpg" width="1400" height="788" alt="Gamma pitch deck slide: make returns as easy as getting the mail, with a phone showing a return QR code" loading="lazy"><figcaption>Gamma pitch deck.</figcaption></figure>
+          <figure><img src="img/rr-landing-hero.jpg" width="1280" height="657" alt="Gamma landing page hero: Returns, without the return trip" loading="lazy"><figcaption>Gamma landing page.</figcaption></figure>
+        </div>
+        <div class="row phones">
+          <img src="img/rr-app-home.jpg" width="375" height="690" alt="Uizard app mockup home screen: Good morning, Ava, with today's pickup and active returns" loading="lazy">
+          <img src="img/rr-app-scan.jpg" width="375" height="563" alt="Uizard app mockup: start a return by scanning the retailer QR code" loading="lazy">
+          <img src="img/rr-app-track.jpg" width="375" height="588" alt="Uizard app mockup: track a return from lobby bin to USPS" loading="lazy">
+          <img src="img/rr-app-building.jpg" width="375" height="630" alt="Uizard app mockup: building info with pickup time and building manager" loading="lazy">
+        </div>
+        <p class="note">Uizard app mockup.</p>
+      </div>
+    </article>
+
+    <div class="group" aria-labelledby="g-ads">
+      <h3 class="group-h" id="g-ads">AI ad and marketing video mock-ups</h3>
+
+      <article class="card" id="video" aria-labelledby="c-expo">
+        <header><h3 id="c-expo">Expo: an AI marketing video</h3><p class="sub">A faceless brand video, edited so the brand sits at the center of the idea.</p></header>
+        <dl>
+          <dt>Problem</dt><dd>A short brand video usually means a shoot, actors and an editor. That is a lot to spend before you know the idea works.</dd>
+          <dt>Workflow</dt><dd><ol><li>Generate the scene with AI video: a team maps an idea on a whiteboard.</li><li>Edit it frame by frame. The camera moves, so the board is tracked in every frame.</li><li>Remove the doubled line so &ldquo;still here, man&rdquo; appears once, above the red line.</li><li>Place the Expo wordmark in the middle circle, tracked to the board so it moves with the camera.</li></ol></dd>
+          <dt>Tools</dt><dd>AI video, Python and OpenCV for the tracked edit</dd>
+          <dt>Business value</dt><dd>A brand video mock-up with no shoot, so a team can test the concept before paying for production.</dd>
+          <dt>Proof</dt><dd>The edited video.</dd>
+        </dl>
+        <div class="proof">
+          <figure><video controls preload="none" playsinline poster="img/video-poster.jpg" width="1280" height="720" aria-label="Expo marketing video: a mind map on an office whiteboard with the Expo wordmark in the center circle"><source src="media/expo-marketing-video.mp4" type="video/mp4">Your browser cannot play this video. <a href="media/expo-marketing-video.mp4">Download it</a>.</video><figcaption><span class="tag">Expo logo</span>The Expo wordmark sits in the middle circle. 10 seconds.</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="card" id="ads" aria-labelledby="c-docs">
+        <header><h3 id="c-docs">Doc Martens: ad images from one photo</h3><p class="sub">One ordinary photo of me, turned into a set of ad styles.</p></header>
+        <dl>
+          <dt>Problem</dt><dd>A campaign needs many on-brand images, and a photo shoot for each style is slow and expensive.</dd>
+          <dt>Workflow</dt><dd><ol><li>Start from one ordinary source photo: me standing in a lounge.</li><li>Generate each style from it: a clean product shot of the boots, a moody studio shot, and a print ad and a street scene with me wearing them.</li><li>Keep the same boots in every image so the set reads as one campaign.</li></ol></dd>
+          <dt>Tools</dt><dd>AI image generation</dd>
+          <dt>Business value</dt><dd>A full set of campaign images from one photo, so a team can test more looks before paying for a shoot.</dd>
+          <dt>Proof</dt><dd>The source photo and the styles made from it.</dd>
+        </dl>
+        <div class="proof">
+          <div class="styles">
+            <figure><img src="img/ad-5.jpg" width="900" height="1200" alt="Source photo: Brandon in a cap and jacket, standing in a sunlit office lounge" loading="lazy"><figcaption><span class="tag">Source</span>The starting photo.</figcaption></figure>
+            <figure><img src="img/ad-1.jpg" width="845" height="990" alt="Product shot of a dark brown leather lace-up boot on a light background" loading="lazy"><figcaption><span class="tag">Style 1</span>Product shot.</figcaption></figure>
+            <figure><img src="img/ad-2.jpg" width="900" height="1125" alt="Moody studio shot of the same leather boot on a grey background" loading="lazy"><figcaption><span class="tag">Style 2</span>Studio shot.</figcaption></figure>
+            <figure><img src="img/ad-3.jpg" width="900" height="1205" alt="Print ad headlined DAS BOOT: Brandon in a cap sits lacing up the brown leather boots" loading="lazy"><figcaption><span class="tag">Style 3</span>Print ad, &ldquo;Das Boot&rdquo;.</figcaption></figure>
+            <figure><img src="img/ad-4.jpg" width="900" height="1117" alt="Street scene: Brandon sits on a brick stoop on a city street wearing the boots" loading="lazy"><figcaption><span class="tag">Style 4</span>Street scene.</figcaption></figure>
+          </div>
+        </div>
+      </article>
+      <p class="note">Class mock-ups. Not made for, or endorsed by, Expo or Dr. Martens.</p>
+    </div>
+
+    <article class="card" id="n8n" aria-labelledby="c-n8n">
+      <header><h3 id="c-n8n">n8n: from a form to a finished workflow</h3></header>
+      <dl>
+        <dt>Problem</dt><dd>Form answers usually sit in an inbox until someone reads them, decides, and writes back.</dd>
+        <dt>Workflow</dt><dd>A new form response is sorted, Claude reads it and gives a verdict, the flow checks for a tie, and the right email goes out on its own. I also run n8n self-hosted in Docker.</dd>
+        <dt>Tools</dt><dd>n8n (cloud and self-hosted in Docker), Claude</dd>
+        <dt>Business value</dt><dd>The read, decide and reply loop runs with no one in it. Self-hosting keeps the data on our own machine.</dd>
+        <dt>Proof</dt><dd>The workflow canvas.</dd>
+      </dl>
+      <div class="proof">
+        <figure><img src="img/n8n-flow.jpg" width="1122" height="514" alt="n8n workflow: New Form Response, Sort into House, Sorting Hat Verdict using Claude, Was it a Tie?, then one of two email nodes" loading="lazy"><figcaption>Form response, AI verdict, tie check, email.</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="card" id="eote" aria-labelledby="c-eote">
+      <header><h3 id="c-eote">Ends of the Earth: a daily map game, built end to end</h3><p class="sub">Vibe-coded with Claude Code, but every part was thought through, mocked up and coded on purpose.</p></header>
+      <dl>
+        <dt>Problem</dt><dd>Most quizzes reward the first answer everyone knows. I wanted a daily game on Church history, the scriptures and the lands of the Bible that rewards the answer only you remember.</dd>
+        <dt>Workflow</dt><dd>For each part I wrote down how it should work, mocked it up, had Claude Code build it, then tested it in the browser before shipping. Five prompts a day: pin a country, and the rarer your correct answer, the further you travel along the pioneer trail.</dd>
+        <dt>Tools</dt><dd>Claude Code, MapLibre GL JS, Natural Earth map data, GitHub Pages</dd>
+        <dt>Business value</dt><dd>One person took an idea to a live public product with no server and no framework. The heavy lifts are listed with the screenshot.</dd>
+        <dt>Proof</dt><dd><a href="https://eote.quest">Play it at eote.quest ↗</a> · <a href="https://github.com/Bjepp77/ends-of-the-earth">Source ↗</a></dd>
+      </dl>
+      <div class="proof">
+        <a href="https://eote.quest"><img src="/img/projects/ends-of-the-earth.jpg" alt="Ends of the Earth: world map with a welcome tour and a trail panel" loading="lazy"></a>
+        <ul class="lifts">
+          <li><b>Its own pin test</b>A point-in-polygon check decides which country a pin is in. Pins at sea or in disputed areas cannot drop.</li>
+          <li><b>A map with no tile server</b>MapLibre draws every country from one Natural Earth file, so no map tiles are fetched.</li>
+          <li><b>Share cards with no server</b>7,776 premade share pages and images, one for every possible run of five results, so link previews just work.</li>
+          <li><b>Scoring that rewards insight</b>Every right answer is tiered by how readily it comes to mind, and each answer shows its source.</li>
+          <li><b>Built for a phone</b>Close taps zoom in so small countries can be picked, and it saves to the home screen like an app.</li>
+          <li><b>A full game around it</b>Streaks, a logbook, a passport of 197 countries, 39 souvenirs, and full keyboard play on desktop.</li>
+        </ul>
+        <p class="note">17 JavaScript modules, about 4,100 lines, per the project&rsquo;s README.</p>
+      </div>
+    </article>
+
+    <article class="card" id="agents" aria-labelledby="c-agents">
+      <header><h3 id="c-agents">An agent team with guardrails, and a cited knowledge base</h3><p class="sub">The setup I use to run AI agents on my own projects.</p></header>
+      <dl>
+        <dt>Problem</dt><dd>AI agents move fast, and without guardrails they can push work nobody approved or leak a secret. Notes and research scatter across tools.</dd>
+        <dt>Workflow</dt><dd>A multi-agent operating system for Claude Code: a manager, department leads and workers, with hooks that enforce the rules. Beside it, a personal knowledge base where every note is cited.</dd>
+        <dt>Tools</dt><dd>Claude Code, Claude Skills, hooks, Python</dd>
+        <dt>Business value</dt><dd>Agents can work in parallel without shipping unapproved work, and research is reusable because every claim points back to its source.</dd>
+        <dt>Proof</dt><dd>A screenshot of the manager session.</dd>
+      </dl>
+      <div class="proof">
+        <figure><img src="/img/projects/toolkit-claude-code.jpg" alt="The Manager session in the Claude Code desktop app, with department leads in the sidebar and a live-site check in the chat" loading="lazy"><figcaption>The manager session in Claude Code.</figcaption></figure>
+      </div>
+    </article>
+
+    <article class="card" id="walnut" aria-labelledby="c-walnut">
+      <header><h3 id="c-walnut">Walnut: private dictation on my own Mac</h3></header>
+      <dl>
+        <dt>Problem</dt><dd>The good dictation tools send your voice to someone else&rsquo;s server.</dd>
+        <dt>Workflow</dt><dd>Walnut runs Whisper on the Mac&rsquo;s own chip for voice dictation and narration. Nothing leaves the machine.</dd>
+        <dt>Tools</dt><dd>Whisper (on-device), Python</dd>
+        <dt>Business value</dt><dd>No cloud, no keys, no subscription, and private by design.</dd>
+        <dt>Proof</dt><dd><a href="https://github.com/Bjepp77/walnut">Source on GitHub ↗</a></dd>
+      </dl>
+      <div class="proof">
+        <a href="https://github.com/Bjepp77/walnut"><img src="/img/projects/walnut.png" alt="Walnut dashboard with dictation and reading activity, sample data" loading="lazy"></a>
+      </div>
+    </article>
+
+    <article class="card" id="thrift" aria-labelledby="c-thrift">
+      <header><h3 id="c-thrift">Thrift Scout: a search that runs itself</h3></header>
+      <dl>
+        <dt>Problem</dt><dd>The Goodwill online shop is clunky, and finding the brands and sizes I want took ages.</dd>
+        <dt>Workflow</dt><dd>A headless app with no screen of its own. Every morning it searches shopgoodwill.com for the brands and sizes I set, skips anything it has already shown me, and emails a digest of new finds.</dd>
+        <dt>Tools</dt><dd>Python, scheduled headless run, email</dd>
+        <dt>Business value</dt><dd>The search runs itself and I just read the email. The same pattern works for any daily check a team does by hand.</dd>
+        <dt>Proof</dt><dd><a href="https://github.com/Bjepp77/thrift-scout-public">Source on GitHub ↗</a></dd>
+      </dl>
+      <div class="proof">
+        <a href="https://github.com/Bjepp77/thrift-scout-public"><img src="/img/projects/thrift-scout.png" alt="Thrift Scout morning report of matching listings, sample data" loading="lazy"></a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="sec" id="philosophy" aria-labelledby="ph-h">
+  <header><h2 id="ph-h">My AI building philosophy</h2></header>
+  <p class="big-quote">AI should speed up the making, not replace the thinking.</p>
+  <ul class="tenets">
+    <li><b>Own the idea</b><span>I do the framing myself: the problem, the customer, the story. AI builds it out faster, but the idea stays mine, so I can defend every choice.</span></li>
+    <li><b>Make AI show its work</b><span>A claim without a quote, source or calculation does not ship. That is why the committee skill exists.</span></li>
+    <li><b>Test before you trust</b><span>I score a model on data it has never seen before I rely on it, like the 388 held-out messages above.</span></li>
+    <li><b>Keep it private when you can</b><span>Small local models, on-device Whisper and self-hosted n8n keep data on our own machines.</span></li>
+    <li><b>Start from the pain</b><span>The best workflow fixes a slow, manual job people already hate. I start there, not with the tool.</span></li>
+    <li><b>Ship it so people use it</b><span>A workflow only counts once someone else can run it. I build it, test it and teach it.</span></li>
+  </ul>
+</section>
+
+<section class="sec" id="tools" aria-labelledby="tools-h">
+  <header><h2 id="tools-h">Tool stack</h2></header>
+  <dl class="stack">
+    <div><dt class="mono">Agents and coding</dt><dd>
+      <p><b>Claude Code</b><span>Builds and ships my sites, tools and games</span></p>
+      <p><b>Claude Skills</b><span>Reusable workflows, like the committee skill</span></p>
+      <p><b>Multi-agent harness</b><span>A manager, leads and workers, with hooks that enforce the rules</span></p>
+      <p><b>GitHub</b><span>Version control and public source for my projects</span></p>
+      <p><b>Jupyter Notebook</b><span>Step-by-step data and model work</span></p>
+    </dd></div>
+    <div><dt class="mono">Automation</dt><dd>
+      <p><b>n8n (cloud)</b><span>Form to AI decision to email, with no hand-offs</span></p>
+      <p><b>n8n (self-hosted in Docker)</b><span>The same automations on my own machine</span></p>
+    </dd></div>
+    <div><dt class="mono">Research and knowledge</dt><dd>
+      <p><b>NotebookLM</b><span>Research grounded in the sources I give it</span></p>
+      <p><b>Cited knowledge base</b><span>My own notes, where every claim points to its source</span></p>
+    </dd></div>
+    <div><dt class="mono">Models</dt><dd>
+      <p><b>Fine-tuned Qwen3 0.6B</b><span>Trained in Unsloth Studio, served in LM Studio, exported as GGUF</span></p>
+      <p><b>Whisper, on-device</b><span>Private dictation in Walnut</span></p>
+    </dd></div>
+    <div><dt class="mono">Images and video</dt><dd>
+      <p><b>Midjourney</b><span>AI image generation</span></p>
+      <p><b>Higgsfield</b><span>AI video generation</span></p>
+      <p><b>Gamma</b><span>Pitch decks and landing pages</span></p>
+      <p><b>Uizard</b><span>App mockups</span></p>
+    </dd></div>
+    <div><dt class="mono">Prompting</dt><dd>
+      <p><b>Chain-of-thought</b><span>Have the model reason step by step, so each step can be checked</span></p>
+      <p><b>Personalization</b><span>Tell the model who it is writing for and what they care about</span></p>
+      <p><b>Evidence rules</b><span>Require a quote, source or calculation for every claim</span></p>
+      <p><b>Blind, parallel review</b><span>Several independent passes, then one decider</span></p>
+      <p><b>Reusable prompts</b><span>Package a prompt that works as a skill, so it runs the same way every time</span></p>
+    </dd></div>
+  </dl>
+</section>
+
+<section class="sec dark champ" id="champion" aria-labelledby="ch-h">
+  <header>
+    <h2 id="ch-h">How I&rsquo;d be your team&rsquo;s AI champion</h2>
+    <p>The same three steps behind every workflow on this page.</p>
+  </header>
+  <ol>
+    <li><b>Find the workflow</b><span>Sit with the team, find the slow, manual job that repeats every week, and pick the one where AI pays off first.</span></li>
+    <li><b>Build and test it</b><span>Build the smallest version that works, and test it against real examples before anyone relies on it.</span></li>
+    <li><b>Measure it and teach it</b><span>Measure what it saves, then teach the team to run it and improve it without me.</span></li>
+  </ol>
+  <div class="cta">
+    <a class="pill solid" href="/book">Book a meeting</a>
+    <a class="pill" href="/#work">See everything I have built</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>© 2026 Brandon Jeppson · Provo, Utah</span>
+  <span><a href="mailto:brandonjeppson7@gmail.com">brandonjeppson7@gmail.com</a> · <a href="/book">Book a meeting</a></span>
+</footer>
+<script>
+  // Reduced motion: stop the hero loop (the page has no other script).
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.bgv').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+</script>
+</body>
+</html>
