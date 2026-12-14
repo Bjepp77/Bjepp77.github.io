@@ -172,6 +172,9 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;p
 .hero-scroll .hero{height:800vh}
 .hero-scroll .hero .pin{position:sticky;top:0;height:100vh;height:100svh;min-height:0;overflow:hidden;justify-content:center}
 .hero-scroll .frames{display:grid}
-.hero-scroll .frames .fr{grid-area:1/1;align-self:center;margin:0;opacity:0;pointer-events:none;will-change:opacity,transform}
+.hero-scroll .frames .fr{grid-area:1/1;align-self:center;margin:0;opacity:0;transform:translateY(14px);pointer-events:none;will-change:opacity,transform;transition:opacity .22s ease,transform .22s ease}
+.hero-scroll .frames .fr.past{transform:translateY(-14px)}
+/* the incoming line waits 160ms so the outgoing one is already below half before it starts */
+.hero-scroll .frames .fr.on{opacity:1;transform:none;transition:opacity .28s ease .16s,transform .28s ease .16s}
 .hero-scroll .jump{visibility:hidden;opacity:0;transform:translateY(16px) scale(.97);transition:opacity .5s ease,transform .5s cubic-bezier(.34,1.4,.64,1),visibility 0s .5s}
 .hero-scroll .jump.on{visibility:visible;opacity:1;transform:none;transition:opacity .5s ease,transform .5s cubic-bezier(.34,1.4,.64,1),visibility 0s}
