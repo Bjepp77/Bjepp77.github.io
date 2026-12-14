@@ -40,16 +40,15 @@
 <section class="sec" id="workflows" aria-labelledby="wf-h">
   <header>
     <h2 id="wf-h">Workflows I have built</h2>
-    <p>Each card: business value, tools, problem, workflow, proof.</p>
     <nav class="index" aria-label="Jump to a workflow">
-      <a href="#committee">Committee skill</a>
-      <a href="#slm">Small language model</a>
+      <a href="#committee">Committee</a>
+      <a href="#slm">Small model</a>
       <a href="#returnrun">ReturnRun</a>
       <a href="#video">Expo video</a>
-      <a href="#ads">Doc Martens ads</a>
-      <a href="#n8n">n8n form flow</a>
+      <a href="#ads">Doc Martens</a>
+      <a href="#n8n">n8n</a>
       <a href="#eote">Ends of the Earth</a>
-      <a href="#agents">Agent team</a>
+      <a href="#agents">Agents</a>
       <a href="#walnut">Walnut</a>
       <a href="#thrift">Thrift Scout</a>
     </nav>
@@ -57,51 +56,51 @@
   <div class="cards">
 
     <article class="card" id="committee" aria-labelledby="c-committee">
-      <header><h3 id="c-committee">The committee skill</h3><p class="lead">Catches unsupported claims before a draft reaches a customer.</p><p class="sub">A pillar skill I reach for before anything important goes out: AI review that has to show its work.</p></header>
+      <header><h3 id="c-committee">The committee skill</h3></header>
       <dl>
-        <dt class="bv">Business value</dt><dd class="bv">Wrong claims in a campaign, pricing or positioning doc get caught before a customer sees them. Each fix comes with its evidence.</dd>
+        <dt class="bv">Business value</dt><dd class="bv">Catches unsupported claims before a customer sees them, each fix with its evidence.</dd>
         <dt>Tools</dt><dd>Claude Skills, Claude Code</dd>
-        <dt>Problem</dt><dd>One AI checking a document often agrees with a wrong claim, confidently. One bad number can reach a customer.</dd>
-        <dt>Workflow</dt><dd><ol><li>Hand it the draft: a campaign brief, pricing page or positioning doc.</li><li>Several reviewers read it blind, in parallel.</li><li>Every finding needs a quote, source or calculation, or it is dropped.</li><li>One decider rules on the proven findings.</li><li>I get a short fix list with the evidence.</li></ol></dd>
-        <dt>Proof</dt><dd>How the skill runs, step by step.</dd>
+        <dt>Problem</dt><dd>One AI reviewer often confidently agrees with a wrong claim.</dd>
+        <dt>Workflow</dt><dd><ol><li>Draft in: campaign, pricing, positioning</li><li>Reviewers read it blind, in parallel</li><li>Findings need quote, source or calculation</li><li>One decider rules on proven findings</li><li>Fix list, with evidence</li></ol></dd>
+        <dt>Proof</dt><dd>My go-to check before anything important ships.</dd>
       </dl>
       <div class="proof">
         <ol class="flow" aria-label="How the committee skill runs">
-          <li><b>Draft in</b><span>Campaign, pricing or positioning doc</span></li>
-          <li><b>Blind reviewers, in parallel</b><span>Each reads alone and lists findings</span></li>
-          <li class="gate"><b>Evidence gate</b><span>Quote, source or calculation, or the finding is dropped</span></li>
-          <li><b>One decider</b><span>Rules on the proven findings only</span></li>
-          <li class="out"><b>Fix list out</b><span>What to change, with the proof for each</span></li>
+          <li><b>Draft in</b></li>
+          <li><b>Blind reviewers</b></li>
+          <li class="gate"><b>Evidence gate</b></li>
+          <li><b>One decider</b></li>
+          <li class="out"><b>Fix list out</b></li>
         </ol>
       </div>
     </article>
 
     <article class="card" id="slm" aria-labelledby="c-slm">
-      <header><h3 id="c-slm">Fine-tuning my own small language model</h3><p class="lead">87.63% correct (340 of 388) on messages it never saw, running on a laptop with no customer data sent off-site.</p><p class="sub">Trained to sort customer messages by what the customer wants.</p></header>
+      <header><h3 id="c-slm">Fine-tuning my own small language model</h3></header>
       <dl>
-        <dt class="bv">Business value</dt><dd class="bv"><span class="stat">87.63% accurate (340 of 388).</span> Best intent: cash_withdrawal_charge at 97.67%. Weakest: card_not_working at 63.33%. In marketing it could route leads by buying stage or tag reviews by complaint topic.</dd>
+        <dt class="bv">Business value</dt><dd class="bv">87.63% correct (340 of 388) on unseen messages, on a laptop, no customer data sent off-site.</dd>
         <dt>Tools</dt><dd>Unsloth Studio, LM Studio, GGUF, Qwen3 0.6B</dd>
-        <dt>Problem</dt><dd>Hand sorting is slow. A big cloud model costs money and sends customer data off-site.</dd>
-        <dt>Workflow</dt><dd><ol><li>Start with labeled data: Banking Intents 10, 1,554 training messages.</li><li>Fine-tune Qwen3 0.6B in Unsloth Studio.</li><li>Export as GGUF and serve it on my machine in LM Studio.</li><li>Score it on 388 messages it never saw in training.</li><li>Read results intent by intent to see where it needs more data.</li></ol></dd>
-        <dt>Proof</dt><dd>Screenshots of training, serving and the scored test.</dd>
+        <dt>Problem</dt><dd>Hand sorting is slow. Cloud models cost money and send data off-site.</dd>
+        <dt>Workflow</dt><dd><ol><li>Banking Intents 10: 1,554 training messages</li><li>Fine-tune Qwen3 0.6B in Unsloth Studio</li><li>Export GGUF, serve in LM Studio</li><li>Score on 388 it never saw</li><li>Read results by intent</li></ol></dd>
+        <dt>Proof</dt><dd>Best: cash_withdrawal_charge 97.67%. Weakest: card_not_working 63.33%.</dd>
       </dl>
       <div class="proof">
         <figure><img src="img/slm-train.jpg" width="1280" height="713" alt="Unsloth Studio training screen for the Qwen3 0.6B banking intents fine-tune, with training loss charts" loading="lazy"><figcaption>Training in Unsloth Studio.</figcaption></figure>
         <div class="row">
-          <figure><img src="img/slm-serve.jpg" width="1200" height="760" alt="LM Studio local server running the fine-tuned qwen3 0.6b banking10 intents model" loading="lazy"><figcaption>Served locally in LM Studio.</figcaption></figure>
-          <figure><img src="img/slm-score.jpg" width="591" height="304" alt="Terminal output: model qwen3-0.6b-banking10-intents, Correct 340/388, Accuracy 87.63%" loading="lazy"><figcaption>The held-out test: 340 of 388 correct.</figcaption></figure>
+          <figure><img src="img/slm-serve.jpg" width="1200" height="760" alt="LM Studio local server running the fine-tuned qwen3 0.6b banking10 intents model" loading="lazy"><figcaption>Served in LM Studio.</figcaption></figure>
+          <figure><img src="img/slm-score.jpg" width="591" height="304" alt="Terminal output: model qwen3-0.6b-banking10-intents, Correct 340/388, Accuracy 87.63%" loading="lazy"><figcaption>Held-out test: 340 of 388.</figcaption></figure>
         </div>
       </div>
     </article>
 
     <article class="card" id="returnrun" aria-labelledby="c-rr">
-      <header><h3 id="c-rr">An end-to-end proof of concept using AI for go-to-market strategy</h3><p class="lead">A sized market, a target customer and a launch kit, from research to mock-ups.</p><p class="sub">ReturnRun, a drop point for returns in apartment lobbies.</p></header>
+      <header><h3 id="c-rr">An end-to-end proof of concept using AI for go-to-market strategy</h3></header>
       <dl>
-        <dt class="bv">Business value</dt><dd class="bv">TAM (total market) $214M to $340M. SAM (reachable market) $118M to $221M. SOM (Year 3 share) $1.0M to $3.0M ARR. Positioning: &ldquo;Drop it in the lobby. Consider it returned.&rdquo;</dd>
+        <dt class="bv">Business value</dt><dd class="bv">TAM (total market) $214M to $340M, SAM (reachable market) $118M to $221M, SOM (Year 3 share) $1.0M to $3.0M ARR.</dd>
         <dt>Tools</dt><dd>Synthetic personas, semantic clustering, Gamma, AI image generation, Uizard</dd>
-        <dt>Problem</dt><dd>A new product needs a customer, a market size, a position and launch materials before anyone will fund it.</dd>
-        <dt>Workflow</dt><dd><ol><li>Generate 75 synthetic renters.</li><li>Group them into 4 segments with semantic clustering.</li><li>Pick the target: Packed-Calendar Pros in Class A buildings.</li><li>Size the market and write the position.</li><li>Build the launch kit: a Gamma pitch deck and landing page, an AI product image, a Uizard app mockup.</li></ol></dd>
-        <dt>Proof</dt><dd><a href="media/returnrun-stp-report.pdf">Read the STP report (PDF) ↗</a></dd>
+        <dt>Problem</dt><dd>New product needs customer, market, position, launch kit.</dd>
+        <dt>Workflow</dt><dd><ol><li>Generate 75 synthetic renters</li><li>Cluster into 4 segments</li><li>Target: Packed-Calendar Pros in Class A buildings</li><li>Size market, write position</li><li>Launch kit: Gamma, AI image, Uizard mockup</li></ol></dd>
+        <dt>Proof</dt><dd><a href="media/returnrun-stp-report.pdf">Read the STP report (PDF) ↗</a><br>ReturnRun: a returns drop point in apartment lobbies. &ldquo;Drop it in the lobby. Consider it returned.&rdquo;</dd>
       </dl>
       <div class="proof">
         <div class="snap">
@@ -125,31 +124,31 @@
       <h3 class="group-h" id="g-ads">AI ad and marketing video mock-ups</h3>
 
       <article class="card" id="video" aria-labelledby="c-expo">
-        <header><h3 id="c-expo">Expo: an AI marketing video</h3><p class="lead">A brand video mock-up with no shoot, so a team can test the idea before paying for production.</p><p class="sub">A faceless brand video, edited so the brand sits at the center of the idea.</p></header>
+        <header><h3 id="c-expo">Expo: an AI marketing video</h3></header>
         <dl>
-          <dt class="bv">Business value</dt><dd class="bv">The concept gets tested before any shoot, actors or editor are paid for.</dd>
-          <dt>Tools</dt><dd>AI video, Python and OpenCV for the tracked edit</dd>
-          <dt>Problem</dt><dd>A short brand video usually means a shoot, actors and an editor, before you know the idea works.</dd>
-          <dt>Workflow</dt><dd><ol><li>Generate the scene with AI video: a team maps an idea on a whiteboard.</li><li>Edit frame by frame, tracking the board as the camera moves.</li><li>Remove the doubled line so &ldquo;still here, man&rdquo; appears once, above the red line.</li><li>Place the Expo wordmark in the middle circle, tracked to the board.</li></ol></dd>
-          <dt>Proof</dt><dd>The edited video.</dd>
+          <dt class="bv">Business value</dt><dd class="bv">Test a brand video idea before paying for a shoot, actors or an editor.</dd>
+          <dt>Tools</dt><dd>AI video, Python and OpenCV (tracked edit)</dd>
+          <dt>Problem</dt><dd>A brand video needs a shoot, actors, editor first.</dd>
+          <dt>Workflow</dt><dd><ol><li>AI video: a team maps an idea</li><li>Edit frame by frame, tracking board</li><li>Remove doubled &ldquo;still here, man&rdquo; line</li><li>Place Expo wordmark in middle circle</li></ol></dd>
+          <dt>Proof</dt><dd>Faceless video; &ldquo;still here, man&rdquo; once, above the red line.</dd>
         </dl>
         <div class="proof">
-          <figure><video controls preload="none" playsinline poster="img/video-poster.jpg" width="1280" height="720" aria-label="Expo marketing video: a mind map on an office whiteboard with the Expo wordmark in the center circle"><source src="media/expo-marketing-video.mp4" type="video/mp4">Your browser cannot play this video. <a href="media/expo-marketing-video.mp4">Download it</a>.</video><figcaption><span class="tag">Expo logo</span>The Expo wordmark sits in the middle circle. 10 seconds.</figcaption></figure>
+          <figure><video controls preload="none" playsinline poster="img/video-poster.jpg" width="1280" height="720" aria-label="Expo marketing video: a mind map on an office whiteboard with the Expo wordmark in the center circle"><source src="media/expo-marketing-video.mp4" type="video/mp4">Your browser cannot play this video. <a href="media/expo-marketing-video.mp4">Download it</a>.</video><figcaption>Expo wordmark, middle circle. 10 seconds.</figcaption></figure>
         </div>
       </article>
 
       <article class="card" id="ads" aria-labelledby="c-docs">
-        <header><h3 id="c-docs">Doc Martens: ad images from one photo</h3><p class="lead">A set of campaign looks from one photo, so a team can test more looks before paying for a shoot.</p><p class="sub">One ordinary photo of me, turned into a set of ad styles.</p></header>
+        <header><h3 id="c-docs">Doc Martens: ad images from one photo</h3></header>
         <dl>
-          <dt class="bv">Business value</dt><dd class="bv">A full set of campaign images, with the same boots in every one.</dd>
+          <dt class="bv">Business value</dt><dd class="bv">A full set of campaign images from one photo, same boots in every one.</dd>
           <dt>Tools</dt><dd>AI image generation</dd>
-          <dt>Problem</dt><dd>A campaign needs many on-brand images. A photo shoot for each style is slow and expensive.</dd>
-          <dt>Workflow</dt><dd><ol><li>Start from one source photo: me standing in a lounge.</li><li>Generate each style: a clean product shot of the boots, a moody studio shot, a print ad and a street scene with me wearing them.</li><li>Keep the same boots in every image so the set reads as one campaign.</li></ol></dd>
-          <dt>Proof</dt><dd>The source photo and the styles made from it.</dd>
+          <dt>Problem</dt><dd>A shoot per style is slow and costly.</dd>
+          <dt>Workflow</dt><dd><ol><li>One source photo: me in a lounge</li><li>Product shot of the boots</li><li>Moody studio shot</li><li>Print ad, street scene wearing them</li><li>Same boots in every image</li></ol></dd>
+          <dt>Proof</dt><dd>Source photo and four styles.</dd>
         </dl>
         <div class="proof">
           <div class="styles">
-            <figure><img src="img/ad-5.jpg" width="900" height="1200" alt="Source photo: Brandon in a cap and jacket, standing in a sunlit office lounge" loading="lazy"><figcaption><span class="tag">Source</span>The starting photo.</figcaption></figure>
+            <figure><img src="img/ad-5.jpg" width="900" height="1200" alt="Source photo: Brandon in a cap and jacket, standing in a sunlit office lounge" loading="lazy"><figcaption><span class="tag">Source</span>Starting photo.</figcaption></figure>
             <div class="snap">
               <figure><img src="img/ad-1.jpg" width="845" height="990" alt="Product shot of a dark brown leather lace-up boot on a light background" loading="lazy"><figcaption><span class="tag">Style 1</span>Product shot.</figcaption></figure>
               <figure><img src="img/ad-2.jpg" width="900" height="1125" alt="Moody studio shot of the same leather boot on a grey background" loading="lazy"><figcaption><span class="tag">Style 2</span>Studio shot.</figcaption></figure>
@@ -163,50 +162,50 @@
     </div>
 
     <article class="card" id="n8n" aria-labelledby="c-n8n">
-      <header><h3 id="c-n8n">n8n: from a form to a finished workflow</h3><p class="lead">Designed so form answers get read, decided and replied to with no one in the loop. Built and imported, not yet run live.</p></header>
+      <header><h3 id="c-n8n">n8n: from a form to a finished workflow</h3></header>
       <dl>
-        <dt class="bv">Business value</dt><dd class="bv">Designed to run with no one in it.</dd>
+        <dt class="bv">Business value</dt><dd class="bv">Designed to read, decide and answer form responses with no one in the loop (imported, not yet run live).</dd>
         <dt>Tools</dt><dd>n8n, Claude</dd>
-        <dt>Problem</dt><dd>Form answers sit in an inbox until someone reads them, decides, and writes back.</dd>
-        <dt>Workflow</dt><dd><ol><li>A new form response is sorted.</li><li>Claude reads it and gives a verdict.</li><li>The flow checks for a tie.</li><li>The right email goes out.</li><li>I also built a self-hosted version in Docker (imported, not yet run live).</li></ol></dd>
+        <dt>Problem</dt><dd>Form answers wait until someone decides and replies.</dd>
+        <dt>Workflow</dt><dd><ol><li>New form response is sorted</li><li>Claude reads it, gives a verdict</li><li>Flow checks for a tie</li><li>Right email goes out</li><li>Also built self-hosted in Docker</li></ol></dd>
         <dt>Proof</dt><dd>The workflow canvas.</dd>
       </dl>
       <div class="proof">
-        <figure><img src="img/n8n-flow.jpg" width="1122" height="514" alt="n8n workflow: New Form Response, Sort into House, Sorting Hat Verdict using Claude, Was it a Tie?, then one of two email nodes" loading="lazy"><figcaption>Form response, AI verdict, tie check, email.</figcaption></figure>
+        <figure><img src="img/n8n-flow.jpg" width="1122" height="514" alt="n8n workflow: New Form Response, Sort into House, Sorting Hat Verdict using Claude, Was it a Tie?, then one of two email nodes" loading="lazy"><figcaption>Form, AI verdict, tie check, email.</figcaption></figure>
       </div>
     </article>
 
     <article class="card" id="eote" aria-labelledby="c-eote">
-      <header><h3 id="c-eote">Ends of the Earth: a daily map game, built end to end</h3><p class="lead">One person took an idea to a live public game with no server.</p><p class="sub">Vibe-coded with Claude Code, but every part was thought through, mocked up and coded on purpose.</p></header>
+      <header><h3 id="c-eote">Ends of the Earth: a daily map game, built end to end</h3></header>
       <dl>
-        <dt class="bv">Business value</dt><dd class="bv">A live public product built by one person, with no server. The heavy lifts are listed with the screenshot.</dd>
+        <dt class="bv">Business value</dt><dd class="bv">One person took an idea to a live public game with no server.</dd>
         <dt>Tools</dt><dd>Claude Code, MapLibre GL JS, Natural Earth map data, GitHub Pages</dd>
-        <dt>Problem</dt><dd>Most quizzes reward the answer everyone knows. This daily game on Church history, the scriptures and the lands of the Bible rewards the answer only you remember.</dd>
-        <dt>Workflow</dt><dd><ol><li>Write down how the part should work.</li><li>Mock it up.</li><li>Have Claude Code build it.</li><li>Test it in the browser before shipping.</li></ol><p class="aside">The game: five prompts a day. Pin a country, and the rarer your correct answer, the further you travel along the pioneer trail.</p></dd>
+        <dt>Problem</dt><dd>Daily game on Church history, scriptures, Bible lands rewards rare recall.</dd>
+        <dt>Workflow</dt><dd><ol><li>Write down how the part works</li><li>Mock it up</li><li>Claude Code builds it</li><li>Test in browser before shipping</li></ol><p class="aside">Five prompts a day; rarer answers travel the pioneer trail further.</p></dd>
         <dt>Proof</dt><dd><a href="https://eote.quest">Play it at eote.quest ↗</a> · <a href="https://github.com/Bjepp77/ends-of-the-earth">Source ↗</a></dd>
       </dl>
       <div class="proof">
         <a href="https://eote.quest"><img src="/img/projects/ends-of-the-earth.jpg" alt="Ends of the Earth: world map with a welcome tour and a trail panel" loading="lazy"></a>
         <ul class="lifts">
-          <li><b>Its own pin test</b>A point-in-polygon check names the country. Pins at sea or in disputed areas cannot drop.</li>
-          <li><b>A map with no tile server</b>MapLibre draws every country from one Natural Earth file.</li>
-          <li><b>Share cards with no server</b>7,776 premade share pages and images, one for every possible run of five results.</li>
-          <li><b>Scoring that rewards insight</b>Right answers are tiered by how readily they come to mind, each with its source.</li>
-          <li><b>Built for a phone</b>Close taps zoom in so small countries can be picked. It saves to the home screen.</li>
-          <li><b>A full game around it</b>Streaks, a logbook, a passport of 197 countries, 39 souvenirs, keyboard play on desktop.</li>
+          <li><b>Its own pin test</b>Point-in-polygon; sea and disputed pins blocked.</li>
+          <li><b>A map with no tile server</b>MapLibre draws every country from one file.</li>
+          <li><b>Share cards with no server</b>7,776 pages and images, one per five-result run.</li>
+          <li><b>Scoring that rewards insight</b>Tiered by how readily recalled, sourced.</li>
+          <li><b>Built for a phone</b>Close taps zoom in; saves to home screen.</li>
+          <li><b>A full game around it</b>Streaks, logbook, 197-country passport, 39 souvenirs, keys.</li>
         </ul>
         <p class="note">17 JavaScript modules, about 4,100 lines, per the project&rsquo;s README.</p>
       </div>
     </article>
 
     <article class="card" id="agents" aria-labelledby="c-agents">
-      <header><h3 id="c-agents">An agent team with guardrails, and a cited knowledge base</h3><p class="lead">Hooks block unapproved pushes, sends and deletes, so agents can work in parallel. <span>Plus a personal knowledge base where every note is cited.</span></p><p class="sub">The setup I use to run AI agents on my own projects.</p></header>
+      <header><h3 id="c-agents">An agent team with guardrails, and a cited knowledge base</h3></header>
       <dl>
-        <dt class="bv">Business value</dt><dd class="bv">Agents work in parallel without shipping unapproved work, and research is reusable because every claim points back to its source.</dd>
+        <dt class="bv">Business value</dt><dd class="bv">Hooks block unapproved pushes, sends and deletes so agents run in parallel; notes are cited.</dd>
         <dt>Tools</dt><dd>Claude Code, Claude Skills, hooks, Python</dd>
-        <dt>Problem</dt><dd>Agents can push unapproved work or leak a secret. Notes scatter across tools.</dd>
-        <dt>Workflow</dt><dd><ul><li>A multi-agent operating system for Claude Code: a manager, department leads and workers.</li><li>Hooks enforce the rules.</li><li>Beside it, a personal knowledge base where every note is cited.</li></ul></dd>
-        <dt>Proof</dt><dd>A screenshot of the manager session.</dd>
+        <dt>Problem</dt><dd>Agents can push unapproved work or leak secrets.</dd>
+        <dt>Workflow</dt><dd><ul><li>Multi-agent OS: manager, leads, workers</li><li>Hooks enforce rules</li><li>Cited personal knowledge base</li></ul></dd>
+        <dt>Proof</dt><dd>My own setup, manager session shown.</dd>
       </dl>
       <div class="proof">
         <figure><img src="/img/projects/toolkit-claude-code.jpg" alt="The Manager session in the Claude Code desktop app, with department leads in the sidebar and a live-site check in the chat" loading="lazy"><figcaption>The manager session in Claude Code.</figcaption></figure>
@@ -214,12 +213,12 @@
     </article>
 
     <article class="card" id="walnut" aria-labelledby="c-walnut">
-      <header><h3 id="c-walnut">Walnut: private dictation on my own Mac</h3><p class="lead">Voice dictation that never leaves my Mac.</p></header>
+      <header><h3 id="c-walnut">Walnut: private dictation on my own Mac</h3></header>
       <dl>
-        <dt class="bv">Business value</dt><dd class="bv">No cloud, no keys, no subscription, and private by design.</dd>
+        <dt class="bv">Business value</dt><dd class="bv">Private voice dictation: no cloud, no keys, no subscription, never leaves my Mac.</dd>
         <dt>Tools</dt><dd>Whisper (on-device), Python</dd>
-        <dt>Problem</dt><dd>The good dictation tools send your voice to someone else&rsquo;s server.</dd>
-        <dt>Workflow</dt><dd><ul><li>Walnut runs Whisper on the Mac&rsquo;s own chip.</li><li>It does voice dictation and narration.</li><li>Nothing leaves the machine.</li></ul></dd>
+        <dt>Problem</dt><dd>Good dictation tools send your voice to a server.</dd>
+        <dt>Workflow</dt><dd><ul><li>Whisper runs on the Mac&rsquo;s chip</li><li>Dictation and narration; nothing leaves the machine</li></ul></dd>
         <dt>Proof</dt><dd><a href="https://github.com/Bjepp77/walnut">Source on GitHub ↗</a></dd>
       </dl>
       <div class="proof">
@@ -228,12 +227,12 @@
     </article>
 
     <article class="card" id="thrift" aria-labelledby="c-thrift">
-      <header><h3 id="c-thrift">Thrift Scout: a search that runs itself</h3><p class="lead">A daily search that runs itself. I just read the email.</p></header>
+      <header><h3 id="c-thrift">Thrift Scout: a search that runs itself</h3></header>
       <dl>
-        <dt class="bv">Business value</dt><dd class="bv">The same pattern works for any daily check a team does by hand.</dd>
+        <dt class="bv">Business value</dt><dd class="bv">A daily search that runs itself; I just read the email. Fits any manual daily check.</dd>
         <dt>Tools</dt><dd>Python, scheduled headless run, email</dd>
-        <dt>Problem</dt><dd>The Goodwill online shop is clunky, and finding the brands and sizes I want took ages.</dd>
-        <dt>Workflow</dt><dd><ol><li>A headless app with no screen of its own runs every morning.</li><li>It searches shopgoodwill.com for the brands and sizes I set.</li><li>It skips anything it has already shown me.</li><li>It emails a digest of new finds.</li></ol></dd>
+        <dt>Problem</dt><dd>Goodwill&rsquo;s shop is clunky; finding my brands and sizes took ages.</dd>
+        <dt>Workflow</dt><dd><ol><li>Headless app runs every morning</li><li>Searches shopgoodwill.com for my brands, sizes</li><li>Skips anything already shown</li><li>Emails a digest of new finds</li></ol></dd>
         <dt>Proof</dt><dd><a href="https://github.com/Bjepp77/thrift-scout-public">Source on GitHub ↗</a></dd>
       </dl>
       <div class="proof">
@@ -248,12 +247,12 @@
   <header><h2 id="ph-h">My AI building philosophy</h2></header>
   <p class="big-quote">AI should speed up the making, not replace the thinking.</p>
   <ul class="tenets">
-    <li><b>Own the idea</b><span>I frame the problem, customer and story myself, so I can defend every choice.</span></li>
-    <li><b>Make AI show its work</b><span>No quote, source or calculation, no ship. That is why the committee skill exists.</span></li>
-    <li><b>Test before you trust</b><span>I score a model on data it has never seen, like the 388 held-out messages above.</span></li>
+    <li><b>Own the idea</b><span>I frame the problem, customer and story myself.</span></li>
+    <li><b>Make AI show its work</b><span>No quote, source or calculation, no ship. Hence the committee skill.</span></li>
+    <li><b>Test before you trust</b><span>I score on unseen data, like the 388 held-out messages above.</span></li>
     <li><b>Keep it private when you can</b><span>Small local models and on-device Whisper keep data on my machine.</span></li>
-    <li><b>Start from the pain</b><span>I start with a slow, manual job people hate, not with a tool.</span></li>
-    <li><b>Ship it so people use it</b><span>A workflow counts once someone else can run it. I build it, test it and teach it.</span></li>
+    <li><b>Start from the pain</b><span>I start with a slow, manual job people hate.</span></li>
+    <li><b>Ship it so people use it</b><span>Counts once someone else runs it; I build, test and teach it.</span></li>
   </ul>
 </section>
 
@@ -320,9 +319,9 @@
     <p>The same three steps behind every workflow on this page.</p>
   </header>
   <ol>
-    <li><b>Find the workflow</b><span>Find the slow, manual job that repeats every week, and pick the one where AI pays off first.</span></li>
-    <li><b>Build and test it</b><span>Build the smallest version that works and test it on real examples.</span></li>
-    <li><b>Measure it and teach it</b><span>Measure what it saves, then teach the team to run it without me.</span></li>
+    <li><b>Find the workflow</b><span>Find the slow, manual weekly job where AI pays off first.</span></li>
+    <li><b>Build and test it</b><span>Build the smallest version that works; test on real examples.</span></li>
+    <li><b>Measure it and teach it</b><span>Measure what it saves, then teach the team to run it.</span></li>
   </ol>
   <div class="cta">
     <a class="pill solid" href="/book">Book a meeting</a>

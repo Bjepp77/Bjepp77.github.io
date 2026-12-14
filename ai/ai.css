@@ -46,7 +46,6 @@ img,video{max-width:100%;display:block}
 .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px clamp(24px,4vw,56px);padding-top:clamp(24px,3vw,36px);border-top:2px solid var(--ink)}
 .card>header{grid-column:1/-1}
 .card h3{margin:0;font:600 clamp(28px,3.1vw,46px)/1.05 Fraunces,serif;font-variation-settings:"opsz" 144;letter-spacing:-.02em;text-wrap:balance}
-.card .sub{margin:10px 0 0;max-width:62ch;font:italic 400 clamp(18px,1.5vw,22px)/1.35 Fraunces,serif;font-variation-settings:"opsz" 144,"SOFT" 60;color:var(--mute);text-wrap:pretty}
 .card dl{margin:0;display:grid;grid-template-columns:9.5em minmax(0,1fr);align-content:start}
 .card dt,.card dd{padding:12px 0;border-top:1px solid var(--rule)}
 .card dt:first-of-type,.card dd:first-of-type{border-top:0;padding-top:0}
@@ -57,10 +56,8 @@ img,video{max-width:100%;display:block}
 .card dd li{margin:0 0 6px}
 .card dd li:last-child{margin-bottom:0}
 .stat{font-weight:600}
-.card>header .lead{color:var(--ink);margin:12px 0 0;max-width:46ch;font:700 clamp(20px,1.7vw,24px)/1.3 Fraunces,serif;font-variation-settings:"opsz" 14;text-wrap:pretty}
-.card>header .lead span{font-weight:400}
 .card dt.bv,.card dd.bv{color:var(--link);border-left:3px solid var(--link);padding-left:12px}
-.card dd.bv{font-weight:500}
+.card dd.bv{color:var(--ink);border-left-color:var(--link);font:700 clamp(19px,1.6vw,23px)/1.3 Fraunces,serif;font-variation-settings:"opsz" 14;text-wrap:pretty}
 .card dd .aside{margin:8px 0 0}
 .card dd li a{min-height:0}
 .index{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:20px}
@@ -158,7 +155,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;p
   .snap{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;align-items:flex-start;gap:12px;padding-bottom:10px;-webkit-overflow-scrolling:touch}
   .snap .row{display:contents}
   .snap>figure,.snap .row>figure{flex:0 0 82%;scroll-snap-align:start}
-  .snap .row.phones>img{flex:0 0 52%;width:52%;height:auto;aspect-ratio:auto;scroll-snap-align:start;border:2px solid var(--ink)}
+  .snap .row.phones>img{flex:0 0 52%;width:52%;height:auto;aspect-ratio:375/600;object-fit:cover;object-position:top;scroll-snap-align:start;border:2px solid var(--ink)}
   .styles .snap{display:flex}
   .styles .snap>figure{flex:0 0 66%}
   .styles{display:grid;grid-template-columns:1fr}
