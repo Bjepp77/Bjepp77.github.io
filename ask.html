@@ -143,7 +143,8 @@ h1 em{display:inline-block;margin-top:.14em;font-style:italic;font-weight:600;ba
 </footer>
 
 <script>
-const API=(location.hostname.endsWith('github.io')?'https://bjepp77.vercel.app':'')+'/api/ask';
+// Same-origin where the API is served with the page (Vercel, Colossus, localhost); otherwise the Colossus API host.
+const API=(/(^|\.)(vercel\.app|olympus-ai\.cloud)$/.test(location.hostname)||location.hostname==='localhost'?'':'https://bjepp77-github-io-sandbox-brandonjeppson7-2fdb7082d074398e.olympus-ai.cloud')+'/api/ask';
 const thread=document.getElementById('thread'),form=document.getElementById('composer'),q=document.getElementById('q');
 const history=[];
 const LOADERS=["cooking","checking the tape","reading my own posts","consulting the fact base","stacking lines"];
