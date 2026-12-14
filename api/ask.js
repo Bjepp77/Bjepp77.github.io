@@ -5,6 +5,7 @@
 const CORE = require('./lib/jep-core');
 const POSTS = require('./lib/jep-posts');
 const SYSTEM = require('./lib/jep-system');
+const { applyCors } = require('./lib/cors');
 
 const MODEL = process.env.ANTHROPIC_MODEL || 'claude-haiku-4-5-20251001';
 const MAX_Q = 500;
@@ -75,19 +76,8 @@ function rateOk(ip) {
   return true;
 }
 
-function cors(origin) {
-  const allowed = ['https://bjepp77.github.io', 'https://bjepp77.vercel.app'];
-  return allowed.includes(origin) ? origin : null;
-}
-
 module.exports = async (req, res) => {
-  const origin = cors(req.headers.origin || '');
-  if (origin) {
-    res.setHeader('Access-Control-Allow-Origin', origin);
-    res.setHeader('Vary', 'Origin');
-    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-  }
+  applyCors(req, res, { methods: 'POST, OPTIONS', headers: 'Content-Type' });
   if (req.method === 'OPTIONS') { res.statusCode = 204; return res.end(); }
   if (req.method !== 'POST') return res.status(405).json({ error: 'post_only' });
 
