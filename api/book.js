@@ -5,6 +5,7 @@
 // the confirmation email.
 
 const { slotIsOpen, guestHasUpcoming, insertBooking, CONFIG } = require('./lib/calendar');
+const { applyCors } = require('./lib/cors');
 
 const recentHits = new Map();
 function rateLimited(ip) {
@@ -17,14 +18,8 @@ function rateLimited(ip) {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-function cors(res) {
-  res.setHeader('Access-Control-Allow-Origin', 'https://bjepp77.github.io');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-}
-
 module.exports = async function handler(req, res) {
-  cors(res);
+  applyCors(req, res, { methods: 'POST, OPTIONS', headers: 'Content-Type' });
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 

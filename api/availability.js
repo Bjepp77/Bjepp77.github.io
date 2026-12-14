@@ -3,14 +3,10 @@
 // event details.
 
 const { availability, CONFIG } = require('./lib/calendar');
-
-function cors(res) {
-  res.setHeader('Access-Control-Allow-Origin', 'https://bjepp77.github.io');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
-}
+const { applyCors } = require('./lib/cors');
 
 module.exports = async function handler(req, res) {
-  cors(res);
+  applyCors(req, res, { methods: 'GET, OPTIONS' });
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
   try {

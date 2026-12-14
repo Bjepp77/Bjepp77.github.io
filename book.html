@@ -190,9 +190,11 @@ if(window.Lenis){
   requestAnimationFrame(raf);
 }
 
-const API = location.hostname.endsWith('vercel.app') || location.hostname === 'localhost'
+// API host: same-origin where the API is served with the page (Vercel, Colossus, localhost);
+// pages on github.io or brandonjeppson.com call the Colossus API host.
+const API = /(^|\.)(vercel\.app|olympus-ai\.cloud)$/.test(location.hostname) || location.hostname === 'localhost'
   ? ''
-  : 'https://bjepp77.vercel.app';
+  : 'https://bjepp77-github-io-sandbox-brandonjeppson7-2fdb7082d074398e.olympus-ai.cloud';
 const state = { days: [], date: null, slot: null, tz: null };
 
 const visitorTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'your timezone';
