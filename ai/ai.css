@@ -178,3 +178,15 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;p
 .hero-scroll .frames .fr.on{opacity:1;transform:none;transition:opacity .28s ease .16s,transform .28s ease .16s}
 .hero-scroll .jump{visibility:hidden;opacity:0;transform:translateY(16px) scale(.97);transition:opacity .5s ease,transform .5s cubic-bezier(.34,1.4,.64,1),visibility 0s .5s}
 .hero-scroll .jump.on{visibility:visible;opacity:1;transform:none;transition:opacity .5s ease,transform .5s cubic-bezier(.34,1.4,.64,1),visibility 0s}
+
+/* tool stack: top picks shown, the rest in a native details toggle (works without JS) */
+.stack dd details.more{grid-column:1/-1}
+.stack details.more>summary{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border:2px solid var(--ink);font:500 15px/1.2 Fraunces,serif;cursor:pointer;list-style:none}
+.stack details.more>summary::-webkit-details-marker{display:none}
+.stack details.more>summary::after{content:"+";margin-left:10px;font-weight:700}
+.stack details.more[open]>summary::after{content:"\2212"}
+.stack details.more>summary:hover{background:var(--hi);color:var(--hi-fg)}
+.stack details.more>summary:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.stack details.more[open]>summary{margin-bottom:14px}
+.stack details.more>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px 28px;padding-bottom:6px}
+.stack details.more>div>p{margin:0}

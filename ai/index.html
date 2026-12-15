@@ -264,31 +264,43 @@
 
 <section class="sec" id="tools" aria-labelledby="tools-h">
   <header><h2 id="tools-h">Tool stack</h2></header>
-  <dl class="stack">
+  <dl class="stack" data-testid="tool-stack">
     <div><dt class="mono">Agents and coding</dt><dd>
       <p><b>Claude Code</b><span>Where every build runs, from sites to bots, with a manager, leads and workers</span></p>
       <p><b>Claude models</b><span>Opus for leads and reviews, Sonnet for coding, Haiku for quick checks</span></p>
       <p><b>Claude API</b><span>Powers the Ask chat on my site and a prospecting-call assistant</span></p>
       <p><b>OpenAI Codex CLI</b><span>A second coding engine for builds and audits</span></p>
-      <p><b>MCP servers I built</b><span>I built two: a TypeScript SDK gateway and a stdio server</span></p>
-      <p><b>Python and TypeScript</b><span>My two main build languages</span></p>
+      <details class="more" data-testid="tool-stack-agents-coding-full-list-toggle"><summary>Full list (2 more)</summary>
+      <div>
+        <p><b>MCP servers I built</b><span>I built two: a TypeScript SDK gateway and a stdio server</span></p>
+        <p><b>Python and TypeScript</b><span>My two main build languages</span></p>
+      </div>
+      </details>
     </dd></div>
     <div><dt class="mono">Prompting and skills</dt><dd>
       <p><b>Custom skills</b><span>Prompts that work get saved as Claude Code skills, like committee, taste-test and audio-digest, so they run the same way every time</span></p>
       <p><b>Parallel review</b><span>Several subagents review or research on their own, then one decides</span></p>
       <p><b>Evidence rules</b><span>The committee skill requires a quote, source or calculation for each claim</span></p>
       <p><b>Model as judge</b><span>One model grades another&rsquo;s work, then I check how often Claude, Codex and GPT agree</span></p>
-      <p><b>Claude Code headless</b><span>Scripts call Claude with one prompt and get back a verdict to act on</span></p>
-      <p><b>Custom instructions</b><span>Standing rules for how Claude and ChatGPT should answer me</span></p>
+      <details class="more" data-testid="tool-stack-prompting-skills-full-list-toggle"><summary>Full list (2 more)</summary>
+      <div>
+        <p><b>Claude Code headless</b><span>Scripts call Claude with one prompt and get back a verdict to act on</span></p>
+        <p><b>Custom instructions</b><span>Standing rules for how Claude and ChatGPT should answer me</span></p>
+      </div>
+      </details>
     </dd></div>
     <div><dt class="mono">Automation</dt><dd>
       <p><b>Claude Code hooks</b><span>Small Python checks that block risky pushes, sends and deletes</span></p>
       <p><b>Scheduled tasks</b><span>A morning email sweep and an overnight image job</span></p>
       <p><b>GitHub Actions</b><span>A daily thrift-deal scan and test checks on my repos</span></p>
       <p><b>launchd</b><span>Keeps small jobs running on my Mac</span></p>
-      <p><b>Playwright</b><span>Booking bots, scraping and page screenshots</span></p>
-      <p><b>Gmail and Google Calendar</b><span>Email digests and the booking page</span></p>
-      <p><b>Walnut with Whisper</b><span>My own dictation tool, running on my laptop</span></p>
+      <details class="more" data-testid="tool-stack-automation-full-list-toggle"><summary>Full list (3 more)</summary>
+      <div>
+        <p><b>Playwright</b><span>Booking bots, scraping and page screenshots</span></p>
+        <p><b>Gmail and Google Calendar</b><span>Email digests and the booking page</span></p>
+        <p><b>Walnut with Whisper</b><span>My own dictation tool, running on my laptop</span></p>
+      </div>
+      </details>
     </dd></div>
     <div><dt class="mono">Research and data</dt><dd>
       <p><b>Granola</b><span>Records class and meeting transcripts that feed my notes</span></p>
@@ -301,10 +313,14 @@
       <p><b>GitHub Pages</b><span>Free hosting for my static sites and games</span></p>
       <p><b>Vercel</b><span>Hosts the AI Foundry site and my site&rsquo;s API routes</span></p>
       <p><b>Supabase</b><span>Sign-in and database for the AI Foundry site</span></p>
-      <p><b>Next.js</b><span>The framework behind the AI Foundry site</span></p>
-      <p><b>Fly.io and Docker</b><span>Host the Foundry MCP gateway</span></p>
-      <p><b>Three.js</b><span>3D scenes and a WebGL hero on my sites</span></p>
-      <p><b>Lenis</b><span>Smooth scrolling on my sites</span></p>
+      <details class="more" data-testid="tool-stack-build-ship-full-list-toggle"><summary>Full list (4 more)</summary>
+      <div>
+        <p><b>Next.js</b><span>The framework behind the AI Foundry site</span></p>
+        <p><b>Fly.io and Docker</b><span>Host the Foundry MCP gateway</span></p>
+        <p><b>Three.js</b><span>3D scenes and a WebGL hero on my sites</span></p>
+        <p><b>Lenis</b><span>Smooth scrolling on my sites</span></p>
+      </div>
+      </details>
     </dd></div>
     <div><dt class="mono">Images and video</dt><dd>
       <p><b>Midjourney</b><span>Banner images for Ends of the Earth, plus prompt lists for a map and a game</span></p>
