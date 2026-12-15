@@ -48,7 +48,7 @@
     <nav class="index" aria-label="Jump to a workflow">
       <a href="#committee">Committee</a>
       <a href="#slm">Small model</a>
-      <a href="#returnrun">ReturnRun</a>
+      <a href="#returnrun">Idea to segment</a>
       <a href="#video">Expo video</a>
       <a href="#ads">Doc Martens</a>
       <a href="#n8n">n8n</a>
@@ -81,12 +81,13 @@
     </article>
 
     <article class="card" id="slm" aria-labelledby="c-slm">
-      <header><h3 id="c-slm">Fine-tuning my own small language model</h3></header>
+      <header><h3 id="c-slm">A small AI model a company can run privately</h3></header>
       <dl>
-        <dt class="bv">Business value</dt><dd class="bv">87.63% correct (340 of 388) on unseen messages, on a laptop, no customer data sent off-site.</dd>
-        <dt>Tools</dt><dd>Unsloth Studio, LM Studio, GGUF, Qwen3 0.6B</dd>
+        <dt class="bv">Business value</dt><dd class="bv">A company can run its own small AI model: private, cheap, and trained on its own data. Mine got 87.63% right (340 of 388) on messages it had never seen, on a laptop, with no customer data sent off-site.</dd>
+        <dt>In plain terms</dt><dd>Fine-tuning means teaching an existing small model with your own examples. Here it sorts banking messages by what the customer wants, and nothing leaves the machine.</dd>
+        <dt>Tools</dt><dd>The technical part: Unsloth Studio, LM Studio, GGUF, Qwen3 0.6B</dd>
         <dt>Problem</dt><dd>Hand sorting is slow. Cloud models cost money and send data off-site.</dd>
-        <dt>Workflow</dt><dd><ol><li>Banking Intents 10: 1,554 training messages</li><li>Fine-tune Qwen3 0.6B in Unsloth Studio</li><li>Export GGUF, serve in LM Studio</li><li>Score on 388 it never saw</li><li>Read results by intent</li></ol></dd>
+        <dt>Workflow</dt><dd><ol><li>Banking Intents 10: 1,554 training messages (labelled examples)</li><li>Fine-tune Qwen3 0.6B in Unsloth Studio</li><li>Export GGUF (a file a laptop can run), serve in LM Studio</li><li>Score on 388 held out (messages it never saw)</li><li>Read results by intent (what the customer wants)</li></ol></dd>
         <dt>Proof</dt><dd>Best: cash_withdrawal_charge 97.67%. Weakest: card_not_working 63.33%.</dd>
       </dl>
       <div class="proof">
@@ -99,12 +100,12 @@
     </article>
 
     <article class="card" id="returnrun" aria-labelledby="c-rr">
-      <header><h3 id="c-rr">An end-to-end proof of concept using AI for go-to-market strategy</h3></header>
+      <header><h3 id="c-rr">From idea to segment: an end-to-end go-to-market proof of concept using AI</h3></header>
       <dl>
         <dt class="bv">Business value</dt><dd class="bv">TAM (total market) $214M to $340M, SAM (reachable market) $118M to $221M, SOM (Year 3 share) $1.0M to $3.0M ARR.</dd>
         <dt>Tools</dt><dd>Synthetic personas, semantic clustering, Gamma, AI image generation, Uizard</dd>
-        <dt>Problem</dt><dd>New product needs customer, market, position, launch kit.</dd>
-        <dt>Workflow</dt><dd><ol><li>Generate 75 synthetic renters</li><li>Cluster into 4 segments</li><li>Target: Packed-Calendar Pros in Class A buildings</li><li>Size market, write position</li><li>Launch kit: Gamma, AI image, Uizard mockup</li></ol></dd>
+        <dt>Problem</dt><dd>A new product idea needs a customer, a market size, a position and a launch kit.</dd>
+        <dt>Workflow</dt><dd><ol><li><b>Personas:</b> generate 75 synthetic renters</li><li><b>Segmentation:</b> cluster into 4 segments</li><li><b>Target:</b> Packed-Calendar Pros in Class A buildings</li><li><b>Market size:</b> TAM, SAM and SOM, then write the position</li><li><b>Launch kit:</b> Gamma, AI image, Uizard mockup</li></ol></dd>
         <dt>Proof</dt><dd><a href="media/returnrun-stp-report.pdf">Read the STP report (PDF) ↗</a><br>ReturnRun: a returns drop point in apartment lobbies. &ldquo;Drop it in the lobby. Consider it returned.&rdquo;</dd>
       </dl>
       <div class="proof">
@@ -234,14 +235,14 @@
     <article class="card" id="thrift" aria-labelledby="c-thrift">
       <header><h3 id="c-thrift">Thrift Scout: a search that runs itself</h3></header>
       <dl>
-        <dt class="bv">Business value</dt><dd class="bv">A daily search that runs itself; I just read the email. Fits any manual daily check.</dd>
+        <dt class="bv">Business value</dt><dd class="bv">Goodwill&rsquo;s shopping app is clunky, so my daily search took an hour. Now Thrift Scout runs it and I spend about 2 minutes a day reading the email. Fits any manual daily check.</dd>
         <dt>Tools</dt><dd>Python, scheduled headless run, email</dd>
         <dt>Problem</dt><dd>Goodwill&rsquo;s shop is clunky; finding my brands and sizes took ages.</dd>
         <dt>Workflow</dt><dd><ol><li>Headless app runs every morning</li><li>Searches shopgoodwill.com for my brands, sizes</li><li>Skips anything already shown</li><li>Emails a digest of new finds</li></ol></dd>
-        <dt>Proof</dt><dd><a href="https://github.com/Bjepp77/thrift-scout-public">Source on GitHub ↗</a></dd>
+        <dt>Proof</dt><dd>A real digest email from Dec 14, shown here.<br><a href="https://github.com/Bjepp77/thrift-scout-public">Source on GitHub ↗</a></dd>
       </dl>
       <div class="proof">
-        <a href="https://github.com/Bjepp77/thrift-scout-public"><img src="/img/projects/thrift-scout.png" width="1600" height="1000" alt="Thrift Scout morning report of matching listings, sample data" loading="lazy"></a>
+        <figure><a href="https://github.com/Bjepp77/thrift-scout-public"><img src="img/thrift-scout-digest.jpg" width="680" height="614" alt="Thrift Scout daily email dated December 14, 2026: 18 new items and 1 active bid, with a winning bid on Vans sneakers and Patagonia listings in size XL, each with price, time left and a View button" loading="lazy"></a><figcaption>A real daily email, December 14.</figcaption></figure>
       </div>
     </article>
 
